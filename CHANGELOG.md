@@ -11,6 +11,12 @@ TAGS: Added, Changed, Deprecated, Removed, Fixed, Security.
 
 
 
+## [Unreleased]
+### Changed
+- Minimum PHP version raised from 8.0 to 8.3.
+
+
+
 ## [1.0.7] - 2026-10-09
 - Added AI Agents bootstrap.
 

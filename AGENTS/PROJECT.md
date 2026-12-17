@@ -40,6 +40,15 @@ Beyond templates, the theme also bootstraps the site structure, creates default 
 
 
 
+## Private Working Documents
+
+Available only on the maintainer machine through the `DEV/` symlink (ignored by Git, never copied
+into public documentation):
+
+- `DEV/TODO/PLANS/README.md`: index of the operational plans, read at bootstrap. The rules are in
+  `Operational plans` in `AGENTS/AI_BEHAVIOR.md`.
+
+
 ## Changelog and TODO List
 
 - `CHANGELOG.md` is the main project changelog and follows a Keep a Changelog style.

@@ -104,9 +104,10 @@ introduce barriers.
 ## Compatibility
 
 - WordPress: minimum 6.1.1 (`style.css`, `phpcs.xml.dist`, `README.md`).
-- PHP: minimum 8.0 (`Requires PHP` in `style.css`); the Docker demo runs PHP 8.3.
-  Do not use syntax or functions newer than PHP 8.0 (for example enums,
-  `readonly` properties, `never` return type) without the operator's approval.
+- PHP: minimum 8.3 (`Requires PHP` in `style.css`, `README.md`,
+  `publiccode.yml`); the Docker demo runs PHP 8.3.
+  Do not use syntax or functions newer than PHP 8.3 (for example property hooks
+  or asymmetric visibility) without the operator's approval.
   Functions that WordPress polyfills, such as `str_contains()`, are allowed.
 - Do not declare or raise a minimum version in `style.css` or `README.md`
   without the operator's confirmation.

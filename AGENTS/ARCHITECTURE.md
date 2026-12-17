@@ -29,6 +29,7 @@
 - `SETUP/Docker/`: Docker demo assets, database/bootstrap scripts, and sample content for local setup.
 - `DOC/`: supplementary project documentation.
 - `.githooks/`: versioned git hooks (secret scan before commit).
+- `DEV/`: symlink to private working material (plans, issue files); ignored by Git, present only on the maintainer machine.
 
 
 ## Request Flow
@@ -78,7 +79,7 @@ New handlers must follow the same pattern: nonce, capability or abuse control, i
 - `assets/css/bootstrap-italia-custom.min.css` is generated from `assets/scss/bootstrap-italia-custom.scss` (`npm run create_layout`); edit the SCSS, not the output. `main.css`, `custom-colors.css` and `fonts.css` are hand-edited.
 - `assets/algolia/` holds the autocomplete front-end; the search itself is a local `WP_Query`, not the Algolia service.
 - Security headers (`nosniff`, `X-Frame-Options`, `Referrer-Policy`) are sent by the theme; a CSP is deliberately not sent because of inline scripts and styles.
-- Upload limits: images 1 MB, PDF 2 MB. Requires WordPress 6.1.1+ and PHP 8.0+.
+- Upload limits: images 1 MB, PDF 2 MB. Requires WordPress 6.1.1+ and PHP 8.3+.
 
 
 

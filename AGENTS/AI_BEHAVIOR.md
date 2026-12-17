@@ -32,6 +32,7 @@ Operational rules for AI assistants working on this codebase.
 ## Language Policy
 - Documentation under `AGENTS/`, code comments, identifiers, and commit messages are written in English.
 - Conversation with the operator, trigger phrases, and the output formats defined by the triggers (for example the Trigger E presentation block) are in Italian.
+- Private plans and their index under `DEV/TODO/PLANS/` are written in Italian.
 - End-user documentation (`README.md`, manuals under `DOC/`) is in Italian.
 
 
@@ -88,6 +89,54 @@ Rarely applicable while the theme stays classic and template-driven, so do not i
 `wp-block-themes`, `wp-block-development`, `wp-interactivity-api`, `wpds`, `wp-plugin-development`,
 `wp-plugin-directory-guidelines`, `wp-abilities-api`, `wp-abilities-audit`, `wp-abilities-verify`.
 Revisit this list if the theme ever adopts `theme.json` or ships custom blocks.
+
+
+## Operational plans
+
+Complex features and multi-step changes are carried out through written plans kept in the private
+folder `DEV/TODO/PLANS/` (`DEV/` is a symlink ignored by Git, present only on the maintainer machine).
+
+### Files
+- One plan per file: `DEV/TODO/PLANS/TODO_<Name>.md`. The prefix `TODO_` identifies a plan; decision
+  records that drive work use the same prefix (`TODO_DECISIONE_<Topic>.md`). Supporting documents that are
+  not plans (analyses, reviews, idea lists, templates, reference plans of other projects) stay in
+  `DEV/TODO/PLANS/` while in use and move to `DEV/TODO/PLANS/Archived/` once they are only history.
+- `DEV/TODO/PLANS/README.md` is the index: every plan has exactly one row with execution flag, priority
+  (`Alta` / `Media` / `Bassa`), link, status and next action. Completed plans move to the
+  *Piani completati* table with their closing date; supporting documents are listed in
+  *Documenti di supporto*.
+- `DEV/TODO/PLANS/Archived/` holds closed plans and historical documents: never read them unless the
+  operator asks.
+- Plans and the index are written in the operator's language: they are private and never published.
+
+### Writing a plan
+Create a plan only when the operator asks. Each plan contains:
+1. goal and scope (what is in and out), with links to the decisions it depends on;
+2. the current state, when the work starts from something existing;
+3. numbered steps with checkboxes (`- [ ]`), each small enough to verify on its own;
+4. for each step, the checks to run (see `Verification` in `AGENTS/CODING_STANDARDS.md`) and, when
+   practical, the tests to write;
+5. dependencies on other plans or decisions, and the open questions for the operator.
+
+In the same change, add the plan's row to the index with the priority the operator chose.
+
+### Running and closing a plan
+- A plan is **in progress** (`Sì` in the index) only when it has a concrete next action and a defined
+  verification. Do not run two plans that change the same area without recording the dependency.
+- Work one step at a time; after each step tick its checkbox, record evidence (checks run, results)
+  and update status and next action in the index.
+- When the plan and the code disagree, stop and ask the operator which one to follow; record the
+  decision in the plan.
+- When a plan is complete, add the closing date and evidence, move its row to *Piani completati* and the
+  file to `DEV/TODO/PLANS/Archived/` (update the links that point to it).
+- Never copy plan contents into the repository, commit messages or pull requests: document the public
+  outcome as described in `Documentation and AGENTS Update Matrix`.
+
+### When `DEV/` is missing
+`DEV/` is not part of the repository: on a fresh clone or in CI it does not exist, or the symlink may be
+dangling. In that case do not create `DEV/`, never write a plan inside the repository, and tell the
+operator. Offer to keep the plan in the conversation or in a path outside the repository that the
+operator indicates; work that does not need a plan proceeds normally.
 
 
 ## Trigger Commands
@@ -342,6 +391,7 @@ The AGENTS documents link to resources outside the repository (the official Word
 | `languages/*.orig`, `*.po~` | Local backup files | Ignore |
 | `SETUP/ACF_Custom_Fields/*.json` | Exports of the ACF field groups registered in PHP | Not loaded at runtime; update only to mirror a PHP change |
 | `SETUP/Docker/` | Demo environment assets | Edit only when the task concerns the demo |
+| `DEV/` | Symlink to private working material (git-ignored) | Read when needed; modify only plans and their index as described in `Operational plans`, or what the operator asks; never stage |
 | `tests/e2e/*/reports/`, `*/archived/` | Generated scanner output (git-ignored) | Never edit by hand |
 
 Project code that receives full attention: `classes/`, root templates, `page-templates/`, `template-parts/`, `inc/walkers/`, `inc/theme-dependencies.php`, `admin/js/options.js`, `admin/css/admin.css`, `admin/css/style-admin.css`, `assets/css/main.css`, `custom-colors.css`, `fonts.css`, `assets/algolia/dis-autocomplete-init.js`, `assets/pwa/`, `assets/scss/`, and the tooling in `tests/e2e/` and `SETUP/npm_scripts/`.
@@ -353,7 +403,7 @@ Calls into excluded code stay in scope for review and refactoring.
 
 ## Repository Scope Boundaries
 - Modify files only inside this theme repository: `wp-content/themes/design-ictsite-wp-theme/`.
-- Never modify files outside this repository (for example user/system files, editor extension files, or any path under `.vscode/` not owned by this repo). The only exception is the local ignored files `AGENTS/ISSUES_TODO.md`, `AGENTS/ISSUES_RESOLVED.md` and `AGENTS/CODE_REVIEW_PROGRESS.md`, which may be symlinks to a private folder outside the repository and are written through the link (or, if a tool refuses symlinks, at the real target path it reports).
+- Never modify files outside this repository (for example user/system files, editor extension files, or any path under `.vscode/` not owned by this repo). The only exceptions are the private plans under `DEV/TODO/PLANS/` (see `Operational plans`) and the local ignored files `AGENTS/ISSUES_TODO.md`, `AGENTS/ISSUES_RESOLVED.md` and `AGENTS/CODE_REVIEW_PROGRESS.md`, which may be symlinks to a private folder outside the repository and are written through the link (or, if a tool refuses symlinks, at the real target path it reports).
 - Never modify external WordPress components such as:
   - other themes under `wp-content/themes/`
   - plugins under `wp-content/plugins/`
@@ -449,6 +499,8 @@ After code changes, update documentation with this matrix:
   Update `AGENTS/CODING_STANDARDS.md` and `AGENTS/AI_BEHAVIOR.md` when process impact exists.
 - New/removed AGENTS file:
   Update `AGENTS/AI_BOOTSTRAP.md` file map.
+- Plan created, advanced or closed:
+  Update the plan and its row in `DEV/TODO/PLANS/README.md` (see `Operational plans`).
 - Backlog changes:
   Update `AGENTS/ISSUES_TODO.md` and, when closed, move entries to `AGENTS/ISSUES_RESOLVED.md`.
 

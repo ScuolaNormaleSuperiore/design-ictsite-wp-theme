@@ -51,6 +51,7 @@ the exploitable details of an unfixed or recently fixed vulnerability.
 - If a commit on `main` is requested, stop and ask the operator for explicit confirmation; commits normally go on `dev`.
 - Run `composer run lint:php` when possible (see `AGENTS/ARCHITECTURE.md`).
 - Do not commit secrets, API keys, or `.env` files.
+- Never stage `DEV/`, `AGENTS/ISSUES_TODO.md`, `AGENTS/ISSUES_RESOLVED.md` or `AGENTS/CODE_REVIEW_PROGRESS.md`, not even with `git add -f`.
 - Before every commit, scan staged files for sensitive data (for example: API keys, tokens, passwords, private keys, auth headers, cookies, personal data). If potential sensitive data is found, stop the commit flow, report only its type and file/path (never its value), and remove, redact, or revoke the data before proceeding. Never commit sensitive data, even with user confirmation.
 - `.githooks/pre-commit` runs two automatic checks: a secret scan on staged files and an l10n guard. The l10n guard adds the missing `defined( 'ABSPATH' ) || exit;` line to staged `languages/*.l10n.php` files (Loco Translate strips it on export) and re-stages them. This automatic change is expected: do not undo it, and mention it in the final summary.
 - Install once per clone: `git config core.hooksPath .githooks`.
@@ -62,7 +63,7 @@ the exploitable details of an unfixed or recently fixed vulnerability.
 - Open the release PR from `dev` to `main`; open PRs from a prefixed branch to
   `dev` only when such a branch exists.
 - Write clear title and summary.
-- Reference public issues by title or number when applicable. Never copy private backlog contents into a commit or PR.
+- Reference public issues by title or number when applicable. Never copy private backlog or plan contents into a commit or PR.
 
 
 ## Safety rules for Git operations

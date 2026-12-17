@@ -43,7 +43,7 @@ This project uses the library [***Bootstrap Italia***](https://italia.github.io/
 
 ## Requirements
 1. WordPress >= 6.1.1 (tested up to 7.1).
-2. PHP >= 8.0.
+2. PHP >= 8.3.
 3. The plugins listed under [Dependencies](#dependencies).
 
 Node.js and npm are not needed to run the theme. They are required to rebuild the stylesheet as
