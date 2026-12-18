@@ -28,6 +28,8 @@
 	<exclude-pattern>*/DEV/*</exclude-pattern>
 	<exclude-pattern>*/tmp/*</exclude-pattern>
 	<exclude-pattern>*/tests/*</exclude-pattern>
+	<!-- Demo configuration is outside the theme's PHPCS scope. -->
+	<exclude-pattern>*/SETUP/Docker/*</exclude-pattern>
 
 	<!-- Project-specific vendored files. -->
 	<exclude-pattern>*/assets/algolia/dis-algolia.*</exclude-pattern>

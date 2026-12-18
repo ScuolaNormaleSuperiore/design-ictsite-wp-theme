@@ -27,3 +27,7 @@
 *.svg   binary
 *.zip   binary
 *.pdf   binary
+
+# Release archive (git archive): test suites and their configuration are not shipped.
+/tests export-ignore
+/phpunit.xml.dist export-ignore

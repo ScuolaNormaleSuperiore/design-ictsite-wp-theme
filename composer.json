@@ -7,7 +7,10 @@
     "wp-coding-standards/wpcs": "^3.1",
     "phpstan/phpstan": "2.3.7",
     "php-stubs/wordpress-stubs": "7.1.2",
-    "szepeviktor/phpstan-wordpress": "2.0.4"
+    "szepeviktor/phpstan-wordpress": "2.0.4",
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^4.0",
+    "brain/monkey": "^2.6"
   },
   "scripts": {
     "lint:php": "phpcs --standard=phpcs.xml.dist",
@@ -15,7 +18,8 @@
     "lint:phpstan": [
       "Composer\\Config::disableProcessTimeout",
       "phpstan analyse --no-progress --memory-limit=2G"
-    ]
+    ],
+    "test:unit": "phpunit --testsuite unit"
   },
   "config": {
     "platform": {

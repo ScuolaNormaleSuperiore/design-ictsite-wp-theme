@@ -256,7 +256,7 @@ references:
 
 Write testable code (small units, clear dependencies) and add tests for non-trivial logic when practical.
 
-Pick the checks that match the change, run them, and report which ones could not run and why. Never state that something was verified when the check did not run. The canonical command list is in `AGENTS/ARCHITECTURE.md`. `phpcs.xml.dist` excludes only third-party, generated, and tooling files (see `Third-Party, Generated and Exported Files` in `AGENTS/AI_BEHAVIOR.md`); never add first-party code to its exclusions to silence a finding.
+Pick the checks that match the change, run them, and report which ones could not run and why. Never state that something was verified when the check did not run. The canonical command list is in `AGENTS/ARCHITECTURE.md`. `phpcs.xml.dist` excludes third-party, generated, and tooling files, including the demo environment in `SETUP/Docker/` (see `Third-Party, Generated and Exported Files` in `AGENTS/AI_BEHAVIOR.md`); never add first-party theme code to its exclusions to silence a finding.
 
 | Change | Check | Notes |
 |---|---|---|
