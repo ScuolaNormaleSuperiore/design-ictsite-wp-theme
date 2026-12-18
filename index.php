@@ -6,11 +6,7 @@
  * @package Design_ICT_Site
  */
 
-/**
- * Tells WordPress to load the WordPress theme and output it.
- *
- * @var bool
- */
+// Tells WordPress to load the WordPress theme and output it.
 
 if ( ! defined( 'WP_USE_THEMES' ) ) {
 	define( 'WP_USE_THEMES', true );

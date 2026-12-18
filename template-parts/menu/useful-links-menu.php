@@ -3,6 +3,8 @@
  * Section with the useful links menu of the footer.
  *
  * @package Design_ICT_Site
+ *
+ * @var array{locations: array<string, int>} $args Arguments passed by get_template_part().
  */
 
 require_once DIS_THEME_PATH . '/inc/walkers/useful-links-menu-walker.php';

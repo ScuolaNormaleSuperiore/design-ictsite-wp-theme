@@ -3,6 +3,8 @@
  * Project list.
  *
  * @package Design_ICT_Site
+ *
+ * @var array{projects?: WP_Post[], format?: string} $args Arguments passed by get_template_part().
  */
 
 $dis_projects = is_array( $args['projects'] ?? null ) ? $args['projects'] : array();

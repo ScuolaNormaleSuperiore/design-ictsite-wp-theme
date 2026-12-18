@@ -22,8 +22,8 @@ class DIS_MultiLangManager {
 	 * @return void
 	 */
 	public function setup() {
-		add_filter( 'pll_get_post_types', array( $this, 'add_cpt_to_pll' ), 10, 2 );
-		add_filter( 'pll_get_taxonomies', array( $this, 'add_tax_to_pll' ), 10, 2 );
+		add_filter( 'pll_get_post_types', array( $this, 'add_cpt_to_pll' ), 10, 0 );
+		add_filter( 'pll_get_taxonomies', array( $this, 'add_tax_to_pll' ), 10, 0 );
 		add_filter( 'post_type_link', array( $this, 'filter_post_type_link' ), 10, 2 );
 		add_action( 'init', array( $this, 'add_translated_cpt_rewrite_rules' ), 20 );
 		add_action( 'wp_loaded', array( $this, 'maybe_flush_rewrite_rules' ), 20 );
@@ -31,6 +31,9 @@ class DIS_MultiLangManager {
 
 	/**
 	 * All the post types that must be managed by Polylang.
+	 *
+	 * Callback of the pll_get_post_types filter, registered with no arguments:
+	 * it replaces the list received from Polylang instead of extending it.
 	 *
 	 * @return array
 	 */
@@ -40,6 +43,9 @@ class DIS_MultiLangManager {
 
 	/**
 	 * All the taxonomies that must be managed by Polylang.
+	 *
+	 * Callback of the pll_get_taxonomies filter, registered with no arguments:
+	 * it replaces the list received from Polylang instead of extending it.
 	 *
 	 * @return array
 	 */
@@ -86,8 +92,10 @@ class DIS_MultiLangManager {
 	/**
 	 * Retrieves the list of the languages supported by the site.
 	 *
-	 * @param [type] $args
-	 * @return object[]
+	 * Polylang returns language slugs by default, and language objects when 'fields' is empty.
+	 *
+	 * @param array<string, mixed> $args Arguments of pll_languages_list().
+	 * @return ($args is array{fields: array{}} ? array<int, object> : array<int, string>)
 	 */
 	public static function get_languages_list( $args = array() ): array {
 		return pll_languages_list( $args );
@@ -108,8 +116,8 @@ class DIS_MultiLangManager {
 	/**
 	 * Sets the language of a taxonomy term.
 	 *
-	 * @param [type] $term
-	 * @param [type] $lang
+	 * @param int    $term Term ID.
+	 * @param string $lang Language slug.
 	 * @return void
 	 */
 	public static function set_term_language( $term, $lang ) {
@@ -119,7 +127,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Defines a term as translation of another.
 	 *
-	 * @param [type] $related_taxonomies
+	 * @param array<string, int> $related_taxonomies Term IDs keyed by language slug.
 	 * @return array
 	 */
 	public static function save_term_translations( $related_taxonomies ) {
@@ -130,8 +138,8 @@ class DIS_MultiLangManager {
 	/**
 	 * Sets the language of a post.
 	 *
-	 * @param [type] $post
-	 * @param [type] $lang
+	 * @param int    $post Post ID.
+	 * @param string $lang Language slug.
 	 * @return bool
 	 */
 	public static function set_post_language( $post, $lang ) {
@@ -141,7 +149,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Defines a post as the translation of another.
 	 *
-	 * @param [type] $related_posts
+	 * @param array<string, int> $related_posts Post IDs keyed by language slug.
 	 * @return array
 	 */
 	public static function save_post_translations( $related_posts ) {
@@ -231,7 +239,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Retrieve the translations of a post by id.
 	 *
-	 * @param id $post_id
+	 * @param int $post_id Post ID.
 	 * @return array
 	 */
 	public static function get_post_translations( $post_id ): array {
@@ -508,8 +516,8 @@ class DIS_MultiLangManager {
 	/**
 	 * Get the archive page given the content-type in the right language.
 	 *
-	 * @param string $type
-	 * @return object
+	 * @param string $type Post type.
+	 * @return WP_Post|string|null The archive page; an empty string when the type has no slug, null when no page is found.
 	 */
 	public static function get_archive_page( $type ) {
 		$archive_label = self::get_archive_page_label( $type );

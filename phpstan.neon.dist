@@ -5,7 +5,7 @@ includes:
 
 parameters:
   # The level is raised one step at a time and never lowered. No baseline: see tests/phpstan/README.md.
-  level: 0
+  level: 3
   phpVersion: 80300
   parallel:
     maximumNumberOfProcesses: 1

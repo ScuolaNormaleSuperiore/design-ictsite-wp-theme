@@ -177,7 +177,7 @@ class DIS_OptionsManager {
 	/**
 	 * 2 - Registers options page "Advanced settings".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_site_alerts( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -262,7 +262,7 @@ class DIS_OptionsManager {
 	/**
 	 * 3 - Registers options page "Home Page Sections".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_hp_sections( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -350,7 +350,7 @@ class DIS_OptionsManager {
 	/**
 	 * 4 - Registers options page "Home Page Layout".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_hp_layout( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -459,7 +459,7 @@ class DIS_OptionsManager {
 	/**
 	 * 5 - Registers options page "Home Page Layout".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_main_hero( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -557,7 +557,7 @@ class DIS_OptionsManager {
 	/**
 	 * 6 - Registers options page "Site Contacts".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_site_contacts( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -643,7 +643,7 @@ class DIS_OptionsManager {
 	/**
 	 * 7 - Registers options page "Social media".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_social_media( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -768,7 +768,7 @@ class DIS_OptionsManager {
 	/**
 	 * 8 - Registers options page "Newsletter settings".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_newsletter_settings( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -862,7 +862,7 @@ class DIS_OptionsManager {
 	/**
 	 * 9 - Registers options page "Advanced settings".
 	 *
-	 * @return boolean
+	 * @return void
 	 */
 	public function add_opt_advanced_settings( $option_key, $tab_group, $capability ) {
 		$args = array(
@@ -1137,9 +1137,10 @@ class DIS_OptionsManager {
 	 * Wrapper function around cmb2_get_option
 	 *
 	 * @since  0.1.0
-	 * @param  string $key     Options array key
-	 * @param  mixed  $default Optional default value
-	 * @return mixed           Option value
+	 * @param  string $key           Options array key
+	 * @param  string $option_key    Option group key
+	 * @param  mixed  $default_value Optional default value
+	 * @return mixed                 Option value
 	 */
 	public static function dis_get_option( $key, $option_key, $default_value = false ) {
 		if ( function_exists( 'cmb2_get_option' ) ) {

@@ -3,6 +3,8 @@
  * Primary menu.
  *
  * @package Design_ICT_Site
+ *
+ * @var array{locations: array<string, int>} $args Arguments passed by get_template_part().
  */
 
 $dis_locations = $args['locations'];

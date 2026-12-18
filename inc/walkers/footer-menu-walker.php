@@ -17,7 +17,17 @@
 
 class Footer_Menu_Walker extends Walker_Nav_Menu {
 
-	function start_el( &$output, $item, $depth=0, $args=[], $id=0 ) {
+	/**
+	 * Outputs one menu item.
+	 *
+	 * @param string                                     $output Used to append additional content (passed by reference).
+	 * @param WP_Post&object{url: string, title: string} $item   Menu item, with the properties added by wp_setup_nav_menu_item().
+	 * @param int                                        $depth  Depth of the menu item.
+	 * @param stdClass|null                              $args   Arguments of wp_nav_menu().
+	 * @param int                                        $id     ID of the current menu item.
+	 * @return void
+	 */
+	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
 		$output .= '<li>';
 		$custom_data = '';
 		// if ( $item->post_name == 'privacy-policy' || stripos( $item->title, 'privacy' ) !== false ) {

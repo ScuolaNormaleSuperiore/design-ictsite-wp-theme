@@ -99,17 +99,22 @@ class DIS_AutocompleteManager {
 	/**
 	 * Route AJAX requests to the proper autocomplete handler.
 	 *
-	 * @return mixed
+	 * Every handler ends the request with wp_send_json().
+	 *
+	 * @return void
 	 */
 	public function theme_autocomplete_callback() {
 		check_ajax_referer( 'sf_site_autocomplete_nonce', 'nonce' );
 		$selector = isset( $_POST['selector'] ) ? sanitize_text_field( wp_unslash( $_POST['selector'] ) ) : '';
 		if ( 'home_search_autocomplete' === $selector ) {
-			return $this->home_search_autocomplete_callback();
+			$this->home_search_autocomplete_callback();
+			return;
 		} elseif ( 'faq_search_autocomplete' === $selector ) {
-			return $this->faq_search_autocomplete_callback();
+			$this->faq_search_autocomplete_callback();
+			return;
 		} elseif ( 'doc_search_autocomplete' === $selector ) {
-			return $this->doc_search_autocomplete_callback();
+			$this->doc_search_autocomplete_callback();
+			return;
 		}
 
 		wp_send_json( array() );

@@ -3,6 +3,8 @@
  * People list.
  *
  * @package Design_ICT_Site
+ *
+ * @var array{persons?: WP_Post[], format?: string} $args Arguments passed by get_template_part().
  */
 
 $dis_persons = is_array( $args['persons'] ?? null ) ? $args['persons'] : array();

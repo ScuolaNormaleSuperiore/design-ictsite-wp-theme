@@ -479,7 +479,7 @@ class DIS_ThemeManager {
 	 * @return void
 	 */
 	private function setup_upload_limits() {
-		add_action( 'wp_handle_upload_prefilter', array( $this, 'configure_upload_limits' ) );
+		add_filter( 'wp_handle_upload_prefilter', array( $this, 'configure_upload_limits' ) );
 	}
 
 	/**

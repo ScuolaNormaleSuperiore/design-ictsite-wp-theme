@@ -102,7 +102,7 @@ class DIS_ContentsManager {
 			$item_image = $has_image ? $img_array[0] : '';
 
 			// Fill OG data.
-			$og_data->id           = is_home() ? $item_id : 0;
+			$og_data->id           = is_home() ? (string) $item_id : '0';
 			$og_data->title        = $item_title;
 			$og_data->description  = $item_desc;
 			$og_data->url          = is_home() ? $site_url : $item_url;
@@ -115,7 +115,7 @@ class DIS_ContentsManager {
 			// Contexts without a post of their own: 404, taxonomy archives, search results.
 			$context_title = self::get_context_title();
 
-			$og_data->id           = 0;
+			$og_data->id           = '0';
 			$og_data->title        = $context_title ? $context_title : $site_title;
 			$og_data->description  = $site_tagline;
 			$og_data->url          = self::get_context_url();
@@ -416,38 +416,6 @@ class DIS_ContentsManager {
 		return array();
 	}
 
-
-	/**
-	 * Group posts by category name.
-	 *
-	 * @param WP_Post[] $items.
-	 * @return array Array.
-	 */
-	public static function items_per_category( array $items, string $taxonomy ): array {
-		$items_per_category = array();
-		if ( empty( $items ) ) {
-			return $items_per_category;
-		}
-
-		$items_by_id = array();
-		foreach ( $items as $item ) {
-			$items_by_id[ $item->ID ] = $item;
-		}
-
-		$all_terms = wp_get_object_terms( array_keys( $items_by_id ), $taxonomy );
-		if ( is_wp_error( $all_terms ) || empty( $all_terms ) ) {
-			return $items_per_category;
-		}
-
-		foreach ( $all_terms as $term ) {
-			if ( isset( $items_by_id[ $term->object_id ] ) ) {
-				$items_per_category[ $term->name ][] = $items_by_id[ $term->object_id ];
-			}
-		}
-
-		ksort( $items_per_category );
-		return $items_per_category;
-	}
 
 	/**
 	 * Return a request "posts_per_page" value validated against an allowlist.
@@ -851,7 +819,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get the string of the objects.
 	 *
-	 * @param [object] $posts
+	 * @param WP_Post[] $posts
 	 * @param boolean  $with_link
 	 * @return string
 	 */
@@ -878,7 +846,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get a string of topics with the link.
 	 *
-	 * @param [object] $terms
+	 * @param WP_Term[] $terms
 	 * @param boolean  $with_link
 	 * @return string
 	 */
