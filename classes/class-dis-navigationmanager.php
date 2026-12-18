@@ -5,13 +5,54 @@
  * @package Design_ICT_Site
  */
 
+/**
+ * A node of the site map tree.
+ */
 class DIS_TreeItem {
+	/**
+	 * Label shown in the site map.
+	 *
+	 * @var string
+	 */
 	public string $name;
+
+	/**
+	 * Slug of the node.
+	 *
+	 * @var string
+	 */
 	public string $slug;
+
+	/**
+	 * URL of the node.
+	 *
+	 * @var string
+	 */
 	public string $link;
+
+	/**
+	 * Whether the link points outside the site.
+	 *
+	 * @var bool
+	 */
 	public bool $external;
+
+	/**
+	 * Child nodes.
+	 *
+	 * @var DIS_TreeItem[]
+	 */
 	public array $children;
 
+	/**
+	 * Build a site map node.
+	 *
+	 * @param string         $name     Label shown in the site map.
+	 * @param string         $slug     Slug of the node.
+	 * @param string         $link     URL of the node.
+	 * @param bool           $external Whether the link points outside the site.
+	 * @param DIS_TreeItem[] $children Child nodes.
+	 */
 	public function __construct( $name, $slug, $link, $external = false, $children = array() ) {
 		$this->name     = $name;
 		$this->slug     = $slug;
@@ -21,11 +62,38 @@ class DIS_TreeItem {
 	}
 }
 
+/**
+ * A step of the breadcrumb.
+ */
 class DIS_BreadItem {
+	/**
+	 * Label of the step.
+	 *
+	 * @var string
+	 */
 	public string $label;
+
+	/**
+	 * URL of the step; empty for the current page.
+	 *
+	 * @var string
+	 */
 	public string $url;
+
+	/**
+	 * CSS class of the step.
+	 *
+	 * @var string
+	 */
 	public string $css_class;
 
+	/**
+	 * Build a breadcrumb step.
+	 *
+	 * @param string $label     Label of the step.
+	 * @param string $url       URL of the step; empty for the current page.
+	 * @param string $css_class CSS class of the step.
+	 */
 	public function __construct( $label, $url, $css_class ) {
 		$this->label     = $label;
 		$this->url       = $url;
@@ -299,8 +367,8 @@ class DIS_NavigationManager {
 	/**
 	 * Register sitemap query vars.
 	 *
-	 * @param array $vars Existing query vars.
-	 * @return array
+	 * @param string[] $vars Existing query vars.
+	 * @return string[]
 	 */
 	public function register_sitemap_query_vars( $vars ) {
 		$vars[] = 'dis_sitemap';
@@ -343,6 +411,11 @@ class DIS_NavigationManager {
 		exit;
 	}
 
+	/**
+	 * Map the slug of each archive page to its post type.
+	 *
+	 * @return array<string, string> Archive-page slug => post type.
+	 */
 	private static function get_pt_archive_slugs() {
 		$slugs = array();
 		$items = dis_ct_data();
@@ -382,7 +455,7 @@ class DIS_NavigationManager {
 	 * Collect URLs recursively from a tree item.
 	 *
 	 * @param DIS_TreeItem $item The current item.
-	 * @param array        $urls Collected URLs.
+	 * @param string[]     $urls Collected URLs.
 	 * @return void
 	 */
 	private static function collect_sitemap_urls_from_item( DIS_TreeItem $item, array &$urls ) {
@@ -474,8 +547,8 @@ class DIS_NavigationManager {
 	/**
 	 * Build a hierarchical tree from WP nav menu items.
 	 *
-	 * @param object[] $menu_items The raw menu items.
-	 * @param array    $archive_slugs Archive-page slug to post-type map.
+	 * @param object[]              $menu_items    The raw menu items.
+	 * @param array<string, string> $archive_slugs Archive-page slug to post-type map.
 	 * @return DIS_TreeItem[]
 	 */
 	private static function build_menu_branch( array $menu_items, array $archive_slugs ) {
@@ -495,9 +568,9 @@ class DIS_NavigationManager {
 	/**
 	 * Recursively build sitemap nodes from menu items.
 	 *
-	 * @param array $children_by_parent Menu items grouped by parent id.
-	 * @param int   $parent_id Current parent id.
-	 * @param array $archive_slugs Archive-page slug to post-type map.
+	 * @param array<int, object[]>  $children_by_parent Menu items grouped by parent id.
+	 * @param int                   $parent_id          Current parent id.
+	 * @param array<string, string> $archive_slugs      Archive-page slug to post-type map.
 	 * @return DIS_TreeItem[]
 	 */
 	private static function build_menu_children( array $children_by_parent, int $parent_id, array $archive_slugs ) {
@@ -560,9 +633,9 @@ class DIS_NavigationManager {
 	/**
 	 * Attach archive contents below archive pages included in the menu.
 	 *
-	 * @param DIS_TreeItem $tree_item The tree node to enrich.
-	 * @param object       $menu_item The source nav menu item.
-	 * @param array        $archive_slugs Archive-page slug to post-type map.
+	 * @param DIS_TreeItem          $tree_item     The tree node to enrich.
+	 * @param object                $menu_item     The source nav menu item.
+	 * @param array<string, string> $archive_slugs Archive-page slug to post-type map.
 	 * @return void
 	 */
 	private static function append_archive_children( DIS_TreeItem $tree_item, $menu_item, array $archive_slugs ) {
@@ -589,8 +662,8 @@ class DIS_NavigationManager {
 	/**
 	 * Resolve the archive post type represented by a menu item.
 	 *
-	 * @param object $menu_item The source nav menu item.
-	 * @param array  $archive_slugs Archive-page slug to post-type map.
+	 * @param object                $menu_item     The source nav menu item.
+	 * @param array<string, string> $archive_slugs Archive-page slug to post-type map.
 	 * @return string
 	 */
 	private static function get_archive_type_from_menu_item( $menu_item, array $archive_slugs ) {

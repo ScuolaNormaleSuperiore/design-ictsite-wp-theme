@@ -12,6 +12,12 @@ add_filter(
 );
 require 'vendor/cmb-field-select2-master/cmb-field-select2.php';
 
+/**
+ * Point CMB2 assets to the copy bundled with the theme.
+ *
+ * @param string $url URL computed by CMB2, ignored.
+ * @return string
+ */
 function update_cmb2_meta_box_url( $url ) {
 	/*
 	 * If you use a symlink, the css/js urls may have an odd path stuck in the middle, like:

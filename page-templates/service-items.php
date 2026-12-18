@@ -26,7 +26,7 @@ $dis_user_status = '';
 			<?php
 			get_template_part(
 				'template-parts/common/services-by-category',
-				false,
+				null,
 				array(
 					'serv_by_cat' => $dis_serv_by_cat,
 				)
@@ -39,7 +39,7 @@ $dis_user_status = '';
 		<?php
 			get_template_part(
 				'template-parts/common/sidebar-navigation',
-				false,
+				null,
 				array(
 					'user_status' => $dis_user_status,
 				)

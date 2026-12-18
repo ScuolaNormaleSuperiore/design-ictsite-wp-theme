@@ -168,8 +168,8 @@ class DIS_ExportManager {
 	/**
 	 * Send the JSON as download.
 	 *
-	 * @param array  $data          Export payload.
-	 * @param string $filename_base File basename.
+	 * @param mixed[] $data          Export payload.
+	 * @param string  $filename_base File basename.
 	 * @return void
 	 */
 	private static function send_json( $data, $filename_base ) {

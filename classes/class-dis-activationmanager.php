@@ -20,7 +20,7 @@ class DIS_ActivationManager {
 	/**
 	 * Result payload for the reload process.
 	 *
-	 * @var array
+	 * @var array{status: int, data: string[]}
 	 */
 	public static $result = array(
 		'status' => 0,       // 1: success, 0: error.
@@ -101,7 +101,7 @@ class DIS_ActivationManager {
 			// Dies with a 403 page when the nonce is missing or invalid.
 			check_admin_referer( 'dis_reload_nonce_action', 'dis_reload_nonce' );
 			$result     = self::reload_data();
-			$is_success = isset( $result['status'] ) && 1 === (int) $result['status'];
+			$is_success = 1 === $result['status'];
 			$status     = $is_success ? '1' : '0';
 			$redirect   = add_query_arg(
 				array(
@@ -118,7 +118,7 @@ class DIS_ActivationManager {
 	/**
 	 * Reload theme-managed content such as pages and menus.
 	 *
-	 * @return array
+	 * @return array{status: int, data: string[]}
 	 */
 	private static function reload_data() {
 		if ( ! current_user_can( DIS_EDIT_THEME_PERMISSION ) ) {
@@ -237,7 +237,7 @@ class DIS_ActivationManager {
 	/**
 	 * Create missing static pages for each configured language.
 	 *
-	 * @param array $messages Collected status messages.
+	 * @param string[] $messages Collected status messages.
 	 * @return bool
 	 */
 	private static function pages_creation( &$messages ) {
@@ -314,7 +314,7 @@ class DIS_ActivationManager {
 	/**
 	 * Placeholder for taxonomy seeding.
 	 *
-	 * @param array $messages Collected status messages.
+	 * @param string[] $messages Collected status messages.
 	 * @return bool
 	 */
 	private static function taxonomies_creation( &$messages ) {
@@ -327,7 +327,7 @@ class DIS_ActivationManager {
 	/**
 	 * Create missing navigation menus for all configured languages.
 	 *
-	 * @param array $messages Collected status messages.
+	 * @param string[] $messages Collected status messages.
 	 * @return bool
 	 */
 	private static function menu_creation( &$messages ) {
@@ -356,9 +356,9 @@ class DIS_ActivationManager {
 	 *
 	 * Existing menu items are preserved; only the theme location is reattached.
 	 *
-	 * @param array  $messages Collected status messages.
-	 * @param array  $menu     Menu configuration.
-	 * @param string $lang     Language slug.
+	 * @param string[]                                                                        $messages Collected status messages.
+	 * @param array{name: string, location: string, items: array<int, array<string, string>>} $menu     Menu configuration from config-menu.php.
+	 * @param string                                                                          $lang     Language slug.
 	 * @return void
 	 */
 	private static function build_the_menu( &$messages, $menu, $lang ) {

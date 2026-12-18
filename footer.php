@@ -29,7 +29,7 @@ $dis_locations    = get_nav_menu_locations();
 							<?php
 								get_template_part(
 									'template-parts/footer/logo-title-footer',
-									false,
+									null,
 									array(
 										'site_title'   => $dis_site_title,
 										'site_tagline' => $dis_site_tagline,
@@ -45,13 +45,13 @@ $dis_locations    = get_nav_menu_locations();
 						<!-- Contacts section -->
 						<div class="col-lg-4 col-md-4 pb-2">
 							<?php
-									get_template_part( 'template-parts/footer/contacts-section', false, array( 'locations' => $dis_locations ) );
+									get_template_part( 'template-parts/footer/contacts-section', null, array( 'locations' => $dis_locations ) );
 							?>
 						</div>
 						<!-- USEFUL LINKS MENU -->
 						<div class="col-lg-4 col-md-4 pb-2">
 							<?php
-								get_template_part( 'template-parts/menu/useful-links-menu', false, array( 'locations' => $dis_locations ) );
+								get_template_part( 'template-parts/menu/useful-links-menu', null, array( 'locations' => $dis_locations ) );
 							?>
 						</div>
 
@@ -59,13 +59,13 @@ $dis_locations    = get_nav_menu_locations();
 							<div class="pb-2">
 								<!-- Offices section -->
 								<?php
-									get_template_part( 'template-parts/footer/offices-section', false, array( 'locations' => $dis_locations ) );
+									get_template_part( 'template-parts/footer/offices-section', null, array( 'locations' => $dis_locations ) );
 								?>
 								<!-- Newsletter section -->
 								<?php
 									get_template_part(
 										'template-parts/common/newsletter',
-										false,
+										null,
 										array(
 											'site_title'   => $dis_site_title,
 											'site_tagline' => $dis_site_tagline,
@@ -82,7 +82,7 @@ $dis_locations    = get_nav_menu_locations();
 		<div class="it-footer-small-prints clearfix">
 			<!-- FOOTER -MENU -->
 			<?php
-				get_template_part( 'template-parts/menu/footer-menu', false, array( 'locations' => $dis_locations ) );
+				get_template_part( 'template-parts/menu/footer-menu', null, array( 'locations' => $dis_locations ) );
 			?>
 		</div>
 	</footer>

@@ -179,7 +179,7 @@ $dis_post = get_post();
 	$dis_related = DIS_CustomFieldsManager::get_field( 'related_items', $dis_post->ID );
 	get_template_part(
 		'template-parts/common/related-contents',
-		false,
+		null,
 		array(
 			'items'     => $dis_related,
 			'all_label' => '',

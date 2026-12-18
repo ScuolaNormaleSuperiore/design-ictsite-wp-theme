@@ -35,6 +35,8 @@ add_action( 'tgmpa_register', 'dis_register_required_plugins' );
  * In that case, the TGMPA default settings will be used.
  *
  * This function is hooked into `tgmpa_register`, which is fired on the WP `init` action on priority 10.
+ *
+ * @return void
  */
 function dis_register_required_plugins() {
 	/*

@@ -55,7 +55,7 @@ if (
 		$dis_query       = DIS_ContentsManager::get_site_search_query(
 			$dis_searchable_ct,
 			$dis_search_string,
-			$dis_posts_per_page,
+			(int) $dis_posts_per_page,
 			$dis_current_page
 		);
 		$dis_num_results = $dis_query->found_posts;
@@ -167,7 +167,7 @@ $dis_search_autocomplete = DIS_OptionsManager::dis_get_option( 'site_search_auto
 				</p>
 
 				<!-- SEARCH RESULTS LIST -->
-				<?php if ( $dis_num_results > 0 && $dis_query ) : ?>
+				<?php if ( $dis_num_results > 0 ) : ?>
 					<div class="link-list-wrapper multiline">
 						<ul class="link-list">
 							<?php

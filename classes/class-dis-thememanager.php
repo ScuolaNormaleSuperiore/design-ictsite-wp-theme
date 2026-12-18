@@ -305,8 +305,8 @@ class DIS_ThemeManager {
 	/**
 	 * Enforce upload limits based on file type.
 	 *
-	 * @param array $file Uploaded file metadata.
-	 * @return array
+	 * @param array{name: string, type: string, tmp_name: string, size: int, error: int|string} $file Uploaded file metadata, as wp_handle_upload_prefilter passes it.
+	 * @return array{name: string, type: string, tmp_name: string, size: int, error: int|string}
 	 */
 	public function configure_upload_limits( $file ) {
 		$image_max_size = 1024 * 1024;     // 1MB for images.

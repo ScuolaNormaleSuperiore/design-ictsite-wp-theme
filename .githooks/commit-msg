@@ -8,3 +8,14 @@ if grep -Eiq '^Co-Authored-By:.*(claude|chatgpt|codex|copilot|gemini|openai|anth
 	echo "Commit blocked: remove the Co-Authored-By trailer that credits an AI assistant" >&2
 	exit 1
 fi
+
+# Merge and Git's generated commit messages are exempt from the prefix rule.
+first_line="$(grep -v '^#' "$1" | head -n 1 || true)"
+if [[ "$first_line" =~ ^(Merge|Revert|fixup!|squash!) ]]; then
+	exit 0
+fi
+
+if ! [[ "$first_line" =~ ^(Feature|Bug-fix|Refactor|Docs|Chore):\  ]]; then
+	echo "Commit blocked: use Feature:, Bug-fix:, Refactor:, Docs: or Chore: followed by a space." >&2
+	exit 1
+fi

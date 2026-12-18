@@ -39,7 +39,7 @@ $dis_locations = get_nav_menu_locations();
 	<?php
 		get_template_part(
 			'template-parts/header/meta-tags',
-			false,
+			null,
 			array(
 				'site_title'   => $dis_site_title,
 				'site_tagline' => $dis_site_tagline,
@@ -52,7 +52,7 @@ $dis_locations = get_nav_menu_locations();
 	<?php
 		get_template_part(
 			'template-parts/header/seo-tags',
-			false,
+			null,
 			array(
 				'site_title'   => $dis_site_title,
 				'site_tagline' => $dis_site_tagline,
@@ -107,7 +107,7 @@ $dis_locations = get_nav_menu_locations();
 									</svg>
 								</a>
 								<!-- TOP BAR MENU -->
-								<?php get_template_part( 'template-parts/menu/top-header-menu', false, array( 'locations' => $dis_locations ) ); ?>
+								<?php get_template_part( 'template-parts/menu/top-header-menu', null, array( 'locations' => $dis_locations ) ); ?>
 							</nav>
 						</div>
 						<div class="it-header-slim-right-zone">
@@ -135,7 +135,7 @@ $dis_locations = get_nav_menu_locations();
 							<?php
 								get_template_part(
 									'template-parts/header/logo-title-header',
-									false,
+									null,
 									array(
 										'site_title'   => $dis_site_title,
 										'site_tagline' => $dis_site_tagline,
@@ -181,9 +181,9 @@ $dis_locations = get_nav_menu_locations();
 								</div>
 								<div class="menu-wrapper" id="main-menu">
 									<!-- PRIMARY MENU -->
-									<?php get_template_part( 'template-parts/menu/primary-menu', false, array( 'locations' => $dis_locations ) ); ?>
+									<?php get_template_part( 'template-parts/menu/primary-menu', null, array( 'locations' => $dis_locations ) ); ?>
 									<!-- SECONDARY MENU-->
-									<?php get_template_part( 'template-parts/menu/secondary-menu', false, array( 'locations' => $dis_locations ) ); ?>
+									<?php get_template_part( 'template-parts/menu/secondary-menu', null, array( 'locations' => $dis_locations ) ); ?>
 								</div>
 							</div>
 						</nav>

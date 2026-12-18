@@ -9,20 +9,47 @@
  * The manager of the Configuration menu.
  */
 class DIS_OptionsManager {
-	private $tab_group   = 'dis_options';
+	/**
+	 * Tab group shared by all the options pages of the theme.
+	 *
+	 * @var string
+	 */
+	private $tab_group = 'dis_options';
+
+	/**
+	 * Option key of the main options page, parent of the others.
+	 *
+	 * @var string
+	 */
 	private $parent_slug = 'dis_opt_options';
-	private $capability  = 'manage_options';
+
+	/**
+	 * Capability required to see the options pages.
+	 *
+	 * @var string
+	 */
+	private $capability = 'manage_options';
 
 	/**
 	 * Constructor of the Manager.
 	 */
 	public function __construct() {}
 
+	/**
+	 * Registers the hooks that build the Configuration menu.
+	 *
+	 * @return void
+	 */
 	public function build_conf_menu() {
 		add_action( 'cmb2_admin_init', array( $this, 'advanced_options' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'setup_option_assets' ) );
 	}
 
+	/**
+	 * Enqueues the assets of the options pages, only on those pages.
+	 *
+	 * @return void
+	 */
 	public function setup_option_assets() {
 		$current_screen = get_current_screen();
 		if ( $current_screen && false !== strpos( $current_screen->id, 'dis_opt' ) ) {
@@ -35,6 +62,11 @@ class DIS_OptionsManager {
 		}
 	}
 
+	/**
+	 * Registers all the options pages.
+	 *
+	 * @return void
+	 */
 	public function advanced_options() {
 		// 1 - Registers options page "Base options".
 		$this->add_opt_base_option( $this->parent_slug, $this->tab_group, $this->capability );
@@ -59,6 +91,9 @@ class DIS_OptionsManager {
 	/**
 	 * 1 - Registers options page "Base options".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return boolean
 	 */
 	public function add_opt_base_option( $option_key, $tab_group, $capability ) {
@@ -177,6 +212,9 @@ class DIS_OptionsManager {
 	/**
 	 * 2 - Registers options page "Advanced settings".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_site_alerts( $option_key, $tab_group, $capability ) {
@@ -262,6 +300,9 @@ class DIS_OptionsManager {
 	/**
 	 * 3 - Registers options page "Home Page Sections".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_hp_sections( $option_key, $tab_group, $capability ) {
@@ -350,6 +391,9 @@ class DIS_OptionsManager {
 	/**
 	 * 4 - Registers options page "Home Page Layout".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_hp_layout( $option_key, $tab_group, $capability ) {
@@ -459,6 +503,9 @@ class DIS_OptionsManager {
 	/**
 	 * 5 - Registers options page "Home Page Layout".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_main_hero( $option_key, $tab_group, $capability ) {
@@ -557,6 +604,9 @@ class DIS_OptionsManager {
 	/**
 	 * 6 - Registers options page "Site Contacts".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_site_contacts( $option_key, $tab_group, $capability ) {
@@ -643,6 +693,9 @@ class DIS_OptionsManager {
 	/**
 	 * 7 - Registers options page "Social media".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_social_media( $option_key, $tab_group, $capability ) {
@@ -768,6 +821,9 @@ class DIS_OptionsManager {
 	/**
 	 * 8 - Registers options page "Newsletter settings".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_newsletter_settings( $option_key, $tab_group, $capability ) {
@@ -862,6 +918,9 @@ class DIS_OptionsManager {
 	/**
 	 * 9 - Registers options page "Advanced settings".
 	 *
+	 * @param string $option_key Option key of the page.
+	 * @param string $tab_group  Tab group shared by the options pages.
+	 * @param string $capability Capability required to see the page.
 	 * @return void
 	 */
 	public function add_opt_advanced_settings( $option_key, $tab_group, $capability ) {
@@ -1078,6 +1137,7 @@ class DIS_OptionsManager {
 	 * Used to put the configuration menu on the left.
 	 *
 	 * @param CMB2_Options_Hookup $cmb_options The CMB2_Options_Hookup object.
+	 * @return void
 	 */
 	public function options_display_with_tabs( $cmb_options ) {
 		$tabs         = self::options_page_tabs( $cmb_options );
@@ -1118,7 +1178,7 @@ class DIS_OptionsManager {
 	 *
 	 * @param CMB2_Options_Hookup $cmb_options The CMB2_Options_Hookup object.
 	 *
-	 * @return array Array of tab information.
+	 * @return array<string, string> Tab titles keyed by option key.
 	 */
 	private function options_page_tabs( $cmb_options ) {
 		$tab_group = $cmb_options->cmb->prop( 'tab_group' );

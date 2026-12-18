@@ -35,7 +35,7 @@ class DIS_MultiLangManager {
 	 * Callback of the pll_get_post_types filter, registered with no arguments:
 	 * it replaces the list received from Polylang instead of extending it.
 	 *
-	 * @return array
+	 * @return string[]
 	 */
 	public function add_cpt_to_pll() {
 		return MULTILANG_POST_TYPES;
@@ -47,7 +47,7 @@ class DIS_MultiLangManager {
 	 * Callback of the pll_get_taxonomies filter, registered with no arguments:
 	 * it replaces the list received from Polylang instead of extending it.
 	 *
-	 * @return array
+	 * @return string[]
 	 */
 	public function add_tax_to_pll() {
 		return MULTILANG_TAXONOMIES;
@@ -82,7 +82,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Returns all the translations of a page with language and flag.
 	 *
-	 * @return array|string
+	 * @return array<string, array<string, mixed>>|string Raw language elements keyed by slug.
 	 */
 	public static function get_all_languages() {
 		return pll_the_languages( array( 'raw' => 1 ) );
@@ -128,7 +128,7 @@ class DIS_MultiLangManager {
 	 * Defines a term as translation of another.
 	 *
 	 * @param array<string, int> $related_taxonomies Term IDs keyed by language slug.
-	 * @return array
+	 * @return array<string, int>
 	 */
 	public static function save_term_translations( $related_taxonomies ) {
 		return pll_save_term_translations( $related_taxonomies );
@@ -150,16 +150,27 @@ class DIS_MultiLangManager {
 	 * Defines a post as the translation of another.
 	 *
 	 * @param array<string, int> $related_posts Post IDs keyed by language slug.
-	 * @return array
+	 * @return array<string, int>
 	 */
 	public static function save_post_translations( $related_posts ) {
 		return pll_save_post_translations( $related_posts );
 	}
 
+	/**
+	 * Retrieves a field of the default language.
+	 *
+	 * @param string $type Field to return: 'slug', 'locale', 'name' and so on.
+	 * @return string|int|bool|string[]|object The field, or false when there is no default language.
+	 */
 	public static function get_default_language( $type = 'slug' ) {
 		return pll_default_language( $type );
 	}
 
+	/**
+	 * Builds the language switcher entries for the current page.
+	 *
+	 * @return array<int, array{slug: mixed, url: string|false}> One entry per available language.
+	 */
 	public static function get_page_selectors() {
 		global $post;
 		$selectors        = array();
@@ -214,6 +225,12 @@ class DIS_MultiLangManager {
 		return $selectors;
 	}
 
+	/**
+	 * Lists the menus Polylang assigns to a language.
+	 *
+	 * @param string $lang Language slug.
+	 * @return array<int, array<string, int>> One entry per menu: location => menu ID.
+	 */
 	public static function get_all_menus_by_lang( $lang ) {
 		$options        = get_option( 'polylang' );
 		$menu_locations = $options['nav_menus']['design-ictsite-wp-theme'];
@@ -240,7 +257,7 @@ class DIS_MultiLangManager {
 	 * Retrieve the translations of a post by id.
 	 *
 	 * @param int $post_id Post ID.
-	 * @return array
+	 * @return array<string, int> Post IDs keyed by language slug.
 	 */
 	public static function get_post_translations( $post_id ): array {
 		return pll_get_post_translations( $post_id );

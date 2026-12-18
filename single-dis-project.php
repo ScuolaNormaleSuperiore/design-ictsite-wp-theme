@@ -62,7 +62,7 @@ $dis_persons    = DIS_CustomFieldsManager::get_field( 'participants', $post->ID 
 					<?php
 					get_template_part(
 						'template-parts/common/people-section',
-						false,
+						null,
 						array(
 							'persons' => $dis_persons,
 							'format'  => 'small',
@@ -78,7 +78,7 @@ $dis_persons    = DIS_CustomFieldsManager::get_field( 'participants', $post->ID 
 				if ( $dis_video ) {
 					get_template_part(
 						'template-parts/common/video-section',
-						false,
+						null,
 						array( 'video' => $dis_video )
 					);
 				}

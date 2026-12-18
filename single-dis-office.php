@@ -52,7 +52,7 @@ $dis_projects    = DIS_ContentsManager::get_office_projects( $post );
 					<?php
 						get_template_part(
 							'template-parts/common/people-section',
-							false,
+							null,
 							array(
 								'persons' => $dis_persons,
 								'format'  => 'small',
@@ -73,7 +73,7 @@ $dis_projects    = DIS_ContentsManager::get_office_projects( $post );
 					<?php
 						get_template_part(
 							'template-parts/common/projects-section',
-							false,
+							null,
 							array(
 								'projects' => $dis_projects,
 								'format'   => 'small',

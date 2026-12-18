@@ -197,10 +197,20 @@ class DIS_ContentsManager {
 		return '';
 	}
 
+	/**
+	 * Home page sections defined by the theme.
+	 *
+	 * @return array<string, array{id: string, name: string, template: string}> Sections keyed by id.
+	 */
 	public static function get_hp_sections() {
 		return DIS_HP_SECTIONS;
 	}
 
+	/**
+	 * Home page section names, for option selectors.
+	 *
+	 * @return array<string, string> Section names keyed by id.
+	 */
 	public static function get_hp_section_list() {
 		$result = array();
 		foreach ( DIS_HP_SECTIONS as $key => $item ) {
@@ -209,6 +219,12 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Home page sections configured in the theme options.
+	 *
+	 * @param bool $only_active Whether to skip the disabled sections.
+	 * @return array<int, array<string, mixed>> Sections as saved by the options page.
+	 */
 	public static function get_hp_section_options( $only_active = false ) {
 		$sections = DIS_OptionsManager::dis_get_option( 'site_sections', 'dis_opt_hp_sections' );
 		$results  = array();
@@ -222,6 +238,12 @@ class DIS_ContentsManager {
 		return $results;
 	}
 
+	/**
+	 * Group nav menu items in a two-level tree; the how-to item gets the how-to services.
+	 *
+	 * @param array<int, WP_Post&object{url: string, title: string, menu_item_parent: string}> $menuitems Nav menu items, as wp_get_nav_menu_items() returns them.
+	 * @return array<int, array{element: WP_Post&object{url: string, title: string, menu_item_parent: string}, children: WP_Post[]}> Top-level items keyed by ID; children are nav menu items (see is_nav_menu_item()), or services under the how-to item.
+	 */
 	public static function get_menu_tree_by_items( $menuitems ) {
 		$menu_tree = array();
 		foreach ( $menuitems as $item ) {
@@ -235,13 +257,31 @@ class DIS_ContentsManager {
 					'element'  => $item,
 					'children' => array(),
 				);
-			} elseif ( array_key_exists( $item->menu_item_parent, $menu_tree ) ) {
-				array_push( $menu_tree[ $item->menu_item_parent ]['children'], $item );
+			} elseif ( array_key_exists( (int) $item->menu_item_parent, $menu_tree ) ) {
+				$menu_tree[ (int) $item->menu_item_parent ]['children'][] = $item;
 			}
 		}
 		return $menu_tree;
 	}
 
+	/**
+	 * Whether a post is a nav menu item, which carries the url and title set by wp_setup_nav_menu_item().
+	 *
+	 * @param WP_Post $item The post.
+	 * @return bool
+	 * @phpstan-assert-if-true WP_Post&object{url: string, title: string} $item
+	 */
+	public static function is_nav_menu_item( $item ) {
+		return 'nav_menu_item' === $item->post_type;
+	}
+
+	/**
+	 * Wrap every occurrence of a search string in a mark element.
+	 *
+	 * @param string $text          Text to mark.
+	 * @param string $search_string String to look for, case-insensitive.
+	 * @return string|null The marked text; null on a regular expression error.
+	 */
 	public static function add_mark_to_text( $text, $search_string ) {
 		if ( empty( $search_string ) ) {
 			return $text;
@@ -255,7 +295,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get all the service with the field how_to_title filled.
 	 *
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_how_to_posts() {
 		$result = array();
@@ -280,6 +320,11 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Published offices.
+	 *
+	 * @return WP_Post[]
+	 */
 	public static function get_office_list() {
 		$args  = array(
 			'post_type'      => DIS_OFFICE_POST_TYPE,
@@ -293,6 +338,13 @@ class DIS_ContentsManager {
 		return array();
 	}
 
+	/**
+	 * Published service clusters.
+	 *
+	 * @param bool   $hp    Whether to keep only the clusters shown in the home page.
+	 * @param string $order 'title', or anything else to sort by priority and title.
+	 * @return WP_Post[]
+	 */
 	public static function get_cluster_list( $hp = false, $order = 'title' ) {
 		$args = array();
 		if ( 'title' === $order ) {
@@ -334,7 +386,7 @@ class DIS_ContentsManager {
 	/**
 	 * Return service items marked as "Show in Home Page".
 	 *
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_service_item_list_for_hp(): array {
 		$args  = array(
@@ -362,7 +414,7 @@ class DIS_ContentsManager {
 	 * Return ICT people.
 	 *
 	 * @param string $order
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_person_list( $order = 'title' ) {
 		$args  = array(
@@ -382,9 +434,10 @@ class DIS_ContentsManager {
 	/**
 	 * Return generic post type list.
 	 *
-	 * @param string $post_type
-	 * @param string $order
-	 * @return array
+	 * @param string               $post_type
+	 * @param string               $order
+	 * @param array<string, mixed> $params    Optional filters: taxonomy, terms, search_string.
+	 * @return WP_Post[]
 	 */
 	public static function get_generic_post_list( $post_type, $order = 'title', $params = array() ) {
 		$args = array(
@@ -429,8 +482,8 @@ class DIS_ContentsManager {
 	 * Must be called at the public input boundary (page templates), not inside the
 	 * query builders, which legitimately receive `posts_per_page = -1` from internal callers.
 	 *
-	 * @param array  $allowed Whitelisted string values.
-	 * @param string $default Default value when the request value is not allowed.
+	 * @param string[] $allowed Whitelisted string values.
+	 * @param string   $default Default value when the request value is not allowed.
 	 * @return string
 	 */
 	public static function get_validated_per_page( $allowed, $default ) {
@@ -443,6 +496,12 @@ class DIS_ContentsManager {
 		return (string) $default;
 	}
 
+	/**
+	 * Build the paged query of an archive page.
+	 *
+	 * @param array<string, mixed> $params post_type, and optionally post_status, order, orderby, current_page, posts_per_page, search_string, taxonomy, terms.
+	 * @return WP_Query
+	 */
 	public static function get_generic_post_query( $params ) {
 		$args = array(
 			'post_type'      => $params['post_type'],
@@ -472,8 +531,9 @@ class DIS_ContentsManager {
 	/**
 	 * Get service list order by title or by priority-title.
 	 *
-	 * @param string $order ( 'title' || 'priority' )
-	 * @return array
+	 * @param string   $order      ( 'title' || 'priority' )
+	 * @param int|null $cluster_id Keep only the services of this cluster.
+	 * @return WP_Post[]
 	 */
 	public static function get_service_list( $order = 'title', $cluster_id = null ) {
 		$args = array();
@@ -514,6 +574,12 @@ class DIS_ContentsManager {
 	}
 
 
+	/**
+	 * Group services by the clusters they belong to; a service can appear in several clusters.
+	 *
+	 * @param WP_Post[] $services Services to group.
+	 * @return array<string, array{title: string, item: WP_Post, children: WP_Post[]}> Groups keyed by cluster title.
+	 */
 	public static function group_services_by_cluster( $services ) {
 		$serv_by_cat = array();
 		// Group by category.
@@ -543,7 +609,7 @@ class DIS_ContentsManager {
 	 * Get service list order by the status of the user.
 	 *
 	 * @param string $status
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_service_list_by_user_status( $status ) {
 		$args  = array(
@@ -570,7 +636,8 @@ class DIS_ContentsManager {
 	/**
 	 * Get Home Page items by post-type.
 	 *
-	 * @return array
+	 * @param string $type Post type.
+	 * @return WP_Post[]
 	 */
 	public static function get_hp_item_list( $type ) {
 		$args  = array(
@@ -595,7 +662,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get Home Page banners.
 	 *
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_hp_banner_list() {
 		$args  = array(
@@ -616,7 +683,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get Home Page sponsors.
 	 *
-	 * @return array
+	 * @return WP_Post[]
 	 */
 	public static function get_hp_sponsor_list() {
 		$args  = array(
@@ -634,6 +701,14 @@ class DIS_ContentsManager {
 		return array();
 	}
 
+	/**
+	 * Featured image data of a post, with the post title as fallback text.
+	 *
+	 * @param WP_Post $item            The post.
+	 * @param string  $image_size      Registered image size.
+	 * @param string  $default_img_url Image used when the post has none, relative to the theme; '' for none.
+	 * @return array{image_url: string|false, image_alt: mixed, image_title: string, image_caption: string}|null Null when there is no image and no default.
+	 */
 	public static function get_image_metadata( $item, $image_size = 'full', $default_img_url = '/assets/img/default-image.png' ): array|null {
 		$result     = array(
 			'image_url'     => '',
@@ -681,6 +756,12 @@ class DIS_ContentsManager {
 
 	// RELATED ITEMS.
 
+	/**
+	 * Published FAQ linked to a service.
+	 *
+	 * @param WP_Post $post The service.
+	 * @return WP_Post[]
+	 */
 	public static function get_related_faq( $post ) {
 		$results = array();
 		$args    = array(
@@ -704,6 +785,12 @@ class DIS_ContentsManager {
 		return $results;
 	}
 
+	/**
+	 * Most visited published FAQ.
+	 *
+	 * @param int $max_items Maximum number of FAQ.
+	 * @return WP_Post[]
+	 */
 	public static function get_top_faqs( $max_items ) {
 		$results = array();
 		$args    = array(
@@ -722,6 +809,12 @@ class DIS_ContentsManager {
 	}
 
 
+	/**
+	 * Published FAQ of a topic.
+	 *
+	 * @param string $topic Topic slug.
+	 * @return WP_Post[]
+	 */
 	public static function get_faq_by_topic( $topic ) {
 		$results = array();
 		$args    = array(
@@ -745,6 +838,12 @@ class DIS_ContentsManager {
 		return $results;
 	}
 
+	/**
+	 * Published offices a person belongs to.
+	 *
+	 * @param WP_Post $post The person.
+	 * @return WP_Post[]
+	 */
 	public static function get_person_offices( $post ) {
 		$results = array();
 		$args    = array(
@@ -768,6 +867,12 @@ class DIS_ContentsManager {
 		return $results;
 	}
 
+	/**
+	 * Published offices located in a place.
+	 *
+	 * @param WP_Post $post The place.
+	 * @return WP_Post[]
+	 */
 	public static function get_place_offices( $post ) {
 		$results = array();
 		$args    = array(
@@ -791,6 +896,12 @@ class DIS_ContentsManager {
 		return $results;
 	}
 
+	/**
+	 * Published projects of an office.
+	 *
+	 * @param WP_Post $post The office.
+	 * @return WP_Post[]
+	 */
 	public static function get_office_projects( $post ) {
 		$results = array();
 		$args    = array(
@@ -872,11 +983,25 @@ class DIS_ContentsManager {
 		return '';
 	}
 
+	/**
+	 * URL of the FAQ topic page filtered by a topic.
+	 *
+	 * @param string $slug Topic slug.
+	 * @return string
+	 */
 	public static function get_topic_url_by_slug( $slug ): string {
 		$faq_topic_link = DIS_MultiLangManager::get_page_link( FAQ_TOPIC_PAGE_SLUG );
 		return $faq_topic_link . '?topic=' . $slug;
 	}
 
+	/**
+	 * Strip the tags from a text and truncate it, adding an ellipsis.
+	 *
+	 * @param string $text  Text to clean.
+	 * @param int    $size  Maximum length.
+	 * @param bool   $split Whether to cut at $size bytes; otherwise cut at the last space within $size characters.
+	 * @return string
+	 */
 	public static function clean_and_truncate_text( $text, $size = 500, $split = false ) {
 		// Remove HTML tags.
 		$clean_text = wp_strip_all_tags( $text );
@@ -897,6 +1022,15 @@ class DIS_ContentsManager {
 		return $truncated_text;
 	}
 
+	/**
+	 * Increment the visit counter of a content, when the counter is enabled in the options.
+	 *
+	 * Visits by administrators, AJAX calls and, if configured, known bots are ignored.
+	 *
+	 * @param string $counter Option that enables the counter.
+	 * @param int    $page_id ID of the visited content.
+	 * @return void
+	 */
 	public static function increment_visit_counter( $counter, $page_id ) {
 		if ( DIS_OptionsManager::dis_get_option( $counter, 'dis_opt_advanced_settings' ) === 'true' ) {
 			// Ignore ADMIN visits.
@@ -931,7 +1065,7 @@ class DIS_ContentsManager {
 	/**
 	 * Returns the list of post types that are searchable.
 	 *
-	 * @return array
+	 * @return array<int, array{name: string, slug: string}>
 	 */
 	public static function searchable_post_types(): array {
 		return array(
@@ -962,6 +1096,12 @@ class DIS_ContentsManager {
 		);
 	}
 
+	/**
+	 * Sort content types by name, case-insensitive.
+	 *
+	 * @param array<int, array{name: string, slug: string}> $items Content types.
+	 * @return array<int, array{name: string, slug: string}>
+	 */
 	private static function sort_by_name( array $items ) {
 		usort(
 			$items,
@@ -972,6 +1112,11 @@ class DIS_ContentsManager {
 		return $items;
 	}
 
+	/**
+	 * Searchable content types with at least one published post, sorted by name.
+	 *
+	 * @return array<int, array{name: string, slug: string}>
+	 */
 	public static function get_content_types_with_results() {
 		global $wpdb;
 
@@ -1004,6 +1149,15 @@ class DIS_ContentsManager {
 		return self::sort_by_name( array_values( $content_types_with_results ) );
 	}
 
+	/**
+	 * Build the paged query of the site search.
+	 *
+	 * @param string[] $selected_contents Post types to search; all when empty.
+	 * @param string   $search_string     Text to search.
+	 * @param int      $page_size         Results per page.
+	 * @param int      $page_number       Page number, from 1.
+	 * @return WP_Query
+	 */
 	public static function get_site_search_query( $selected_contents, $search_string, $page_size, $page_number = 1 ) {
 		$params = array(
 			'paged'          => max( 1, (int) $page_number ),
@@ -1022,6 +1176,13 @@ class DIS_ContentsManager {
 		return $the_query;
 	}
 
+	/**
+	 * Content types of the posts matching a search.
+	 *
+	 * @param string[] $ct_list       Post types to search; all when empty.
+	 * @param string   $search_string Text to search.
+	 * @return array<int, array{name: string, slug: string}>
+	 */
 	public static function get_results_post_types( $ct_list, $search_string ): array {
 		global $wpdb;
 
@@ -1067,6 +1228,12 @@ class DIS_ContentsManager {
 		return $items;
 	}
 
+	/**
+	 * First category of a post.
+	 *
+	 * @param WP_Post $post The post.
+	 * @return WP_Term|null
+	 */
 	public static function get_main_category( $post ) {
 		$categories = get_the_category( $post->ID );
 		if ( ! empty( $categories ) ) {
@@ -1145,7 +1312,7 @@ class DIS_ContentsManager {
 	 */
 	private static function wrap_event( $post ): DIS_Search_Wrapper {
 		$result                = new DIS_Search_Wrapper();
-		$result->id            = $post->ID;
+		$result->id            = (string) $post->ID;
 		$result->title         = $post->post_title;
 		$result->slug          = $post->post_name;
 		$result->content_type  = $post->post_type;
@@ -1164,16 +1331,22 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Search result data of an office.
+	 *
+	 * @param WP_Post $post The office.
+	 * @return DIS_Search_Wrapper
+	 */
 	private static function wrap_office( $post ): DIS_Search_Wrapper {
 		$result                = new DIS_Search_Wrapper();
-		$result->id            = $post->ID;
+		$result->id            = (string) $post->ID;
 		$result->title         = $post->post_title;
 		$result->slug          = $post->post_name;
 		$result->content_type  = $post->post_type;
 		$result->link          = get_permalink( $post );
-		$result->date          = get_the_date( 'j/n/Y' );
-		$result->long_date     = get_the_date( 'j F Y' );
-		$result->description   = wp_strip_all_tags( get_the_content( $post ) );
+		$result->date          = get_the_date( 'j/n/Y', $post );
+		$result->long_date     = get_the_date( 'j F Y', $post );
+		$result->description   = wp_strip_all_tags( get_the_content( null, false, $post ) );
 		$result->type          = dis_ct_data()[ $post->post_type ]['plural_name'];
 		$result->type_link     = DIS_MultiLangManager::get_archive_link( $post->post_type );
 		$category              = self::get_main_category( $post );
@@ -1183,15 +1356,21 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Search result data of a service.
+	 *
+	 * @param WP_Post $post The service.
+	 * @return DIS_Search_Wrapper
+	 */
 	private static function wrap_service( $post ): DIS_Search_Wrapper {
 		$result                = new DIS_Search_Wrapper();
-		$result->id            = $post->ID;
+		$result->id            = (string) $post->ID;
 		$result->title         = $post->post_title;
 		$result->slug          = $post->post_name;
 		$result->content_type  = $post->post_type;
 		$result->link          = get_permalink( $post );
-		$result->date          = get_the_date( 'j/n/Y' );
-		$result->long_date     = get_the_date( 'j F Y' );
+		$result->date          = get_the_date( 'j/n/Y', $post );
+		$result->long_date     = get_the_date( 'j F Y', $post );
 		$description           = DIS_CustomFieldsManager::get_field( 'short_description', $post->ID );
 		$result->description   = $description;
 		$result->type          = dis_ct_data()[ $post->post_type ]['plural_name'];
@@ -1203,18 +1382,24 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Search result data of a page.
+	 *
+	 * @param WP_Post $post The page.
+	 * @return DIS_Search_Wrapper
+	 */
 	private static function wrap_page( $post ): DIS_Search_Wrapper {
 		$result               = new DIS_Search_Wrapper();
-		$result->id           = $post->ID;
+		$result->id           = (string) $post->ID;
 		$result->title        = $post->post_title;
 		$result->slug         = $post->post_name;
 		$result->content_type = $post->post_type;
 		$result->link         = get_permalink( $post );
-		$result->date         = get_the_date( 'j/n/Y' );
-		$result->long_date    = get_the_date( 'j F Y' );
+		$result->date         = get_the_date( 'j/n/Y', $post );
+		$result->long_date    = get_the_date( 'j F Y', $post );
 		$description          = get_the_excerpt( $post->ID );
 		if ( ! $description ) {
-			$description = wp_strip_all_tags( get_the_content( $post ) );
+			$description = wp_strip_all_tags( get_the_content( null, false, $post ) );
 		}
 		$result->description   = $description;
 		$result->type          = dis_ct_data()[ $post->post_type ]['plural_name'];
@@ -1226,15 +1411,21 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Search result data of an article.
+	 *
+	 * @param WP_Post $post The article.
+	 * @return DIS_Search_Wrapper
+	 */
 	private static function wrap_article( $post ) {
 		$result                = new DIS_Search_Wrapper();
-		$result->id            = $post->ID;
+		$result->id            = (string) $post->ID;
 		$result->title         = $post->post_title;
 		$result->slug          = $post->post_name;
 		$result->content_type  = $post->post_type;
 		$result->link          = get_permalink( $post );
-		$result->date          = get_the_date( 'j/n/Y' );
-		$result->long_date     = get_the_date( 'j F Y' );
+		$result->date          = get_the_date( 'j/n/Y', $post );
+		$result->long_date     = get_the_date( 'j F Y', $post );
 		$description           = DIS_CustomFieldsManager::get_field( 'short_description', $post->ID );
 		$result->description   = $description ? $description : '';
 		$result->type          = dis_ct_data()[ $post->post_type ]['plural_name'];
@@ -1246,6 +1437,13 @@ class DIS_ContentsManager {
 		return $result;
 	}
 
+	/**
+	 * Copy the thumbnail data of a post into a search result.
+	 *
+	 * @param WP_Post            $post   The post.
+	 * @param DIS_Search_Wrapper $result The search result to fill.
+	 * @return void
+	 */
 	private static function fill_image_data( $post, &$result ) {
 		$image_data          = self::get_image_metadata( $post, 'thumbnail', '/assets/img/logo-default.png' );
 		$result->image_url   = $image_data['image_url'];
@@ -1257,8 +1455,8 @@ class DIS_ContentsManager {
 	/**
 	 * Return the list of the post of a certain type to show in the sitemap.
 	 *
-	 * @param array $post_type
-	 * @return array of slugs (strings)
+	 * @param string|string[] $post_type Post type, or list of post types.
+	 * @return WP_Post[] Published posts, newest first.
 	 */
 	public static function get_sitemap_posts( $post_type ) {
 		$query = new WP_Query(

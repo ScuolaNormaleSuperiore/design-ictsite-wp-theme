@@ -25,7 +25,7 @@ branch, commit, or pull-request work.
 
 - **Never commit without explicit user permission.** Always show what would be committed and ask before running `git commit`.
 - Commit messages in English.
-- Prefer prefixes: `Bug-fix:`, `Refactor:`, `Feature:`, `Docs:`.
+- The commit-message hook requires one of these prefixes: `Bug-fix:`, `Refactor:`, `Feature:`, `Docs:`, `Chore:`. Merge, revert, fixup and squash messages are exempt.
 - First line under 72 characters.
 - Avoid generic messages like `fix` or `update`.
 - Do not include unrelated changes in the same commit.

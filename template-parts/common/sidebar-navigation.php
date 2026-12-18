@@ -19,7 +19,7 @@ $dis_user_status = $args['user_status'] ?? '';
 						</h3>
 					</li>
 					<?php
-					$dis_status_list     = get_terms( DIS_USER_STATUS_TAXONOMY );
+					$dis_status_list     = get_terms( array( 'taxonomy' => DIS_USER_STATUS_TAXONOMY ) );
 					$dis_service_profile = DIS_MultiLangManager::get_page_by_label( SERVICE_BY_PROFILE_SLUG );
 
 					if ( $dis_service_profile ) {

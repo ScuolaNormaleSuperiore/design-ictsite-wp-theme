@@ -96,7 +96,7 @@ $dis_full_offices      = DIS_ContentsManager::get_string_list_from_posts( $dis_o
 					<?php
 						get_template_part(
 							'template-parts/common/video-section',
-							false,
+							null,
 							array( 'video' => $dis_video )
 						);
 					?>
@@ -218,7 +218,7 @@ $dis_full_offices      = DIS_ContentsManager::get_string_list_from_posts( $dis_o
 	$dis_related = DIS_CustomFieldsManager::get_field( 'related_items', $post->ID );
 	get_template_part(
 		'template-parts/common/related-contents',
-		false,
+		null,
 		array(
 			'items'     => $dis_related,
 			'all_label' => __( 'All events', 'design_ict_site' ),

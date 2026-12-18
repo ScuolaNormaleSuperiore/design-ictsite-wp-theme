@@ -20,7 +20,7 @@ $dis_persons = DIS_ContentsManager::get_person_list();
 		<?php
 			get_template_part(
 				'template-parts/common/people-section',
-				false,
+				null,
 				array(
 					'persons' => $dis_persons,
 					'format'  => 'full',

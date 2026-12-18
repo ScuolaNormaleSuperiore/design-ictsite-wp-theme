@@ -49,7 +49,7 @@ if ( has_nav_menu( $dis_location ) ) {
 									</li>
 									<li><span class="divider"></span></li>
 									<?php foreach ( $dis_item['children'] as $dis_sub_item ) : ?>
-										<?php if ( 'nav_menu_item' === $dis_sub_item->post_type ) : ?>
+										<?php if ( DIS_ContentsManager::is_nav_menu_item( $dis_sub_item ) ) : ?>
 											<li>
 												<a class="dropdown-item list-item" href="<?php echo esc_url( $dis_sub_item->url ); ?>">
 													<span><?php echo esc_html( $dis_sub_item->title ); ?></span>

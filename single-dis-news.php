@@ -68,7 +68,7 @@ $dis_image_data        = DIS_ContentsManager::get_image_metadata( $post, 'full',
 	$dis_related = DIS_CustomFieldsManager::get_field( 'related_items', $post->ID );
 	get_template_part(
 		'template-parts/common/related-contents',
-		false,
+		null,
 		array(
 			'items'     => $dis_related,
 			'all_label' => __( 'All news', 'design_ict_site' ),

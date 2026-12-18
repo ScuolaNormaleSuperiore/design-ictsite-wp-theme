@@ -118,7 +118,7 @@ $dis_results_message    = sprintf(
 			</p>
 
 			<!-- SEARCH RESULTS LIST -->
-			<?php if ( $dis_num_results > 0 && $dis_query ) : ?>
+			<?php if ( $dis_num_results > 0 ) : ?>
 				<div class="link-list-wrapper multiline">
 					<ul class="link-list">
 						<?php
