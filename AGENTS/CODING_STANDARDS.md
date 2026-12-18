@@ -262,7 +262,7 @@ Pick the checks that match the change, run them, and report which ones could not
 |---|---|---|
 | Any PHP file | `php -l <file>` | Syntax only |
 | Any PHP, CSS or SCSS file | `composer run lint:php` (whole theme) or `npm run lint:php:file -- <file>` | PHPCS with `phpcs.xml.dist`; fix with `composer run lint:php:fix`; never weaken the ruleset |
-| Static analysis | not available | PHPStan is installed but not adopted (no `phpstan.neon`, no WordPress stubs): do not run it |
+| Any PHP file | `composer run lint:phpstan` | PHPStan at the level set in `phpstan.neon.dist` (raised one level at a time, never lowered). No baseline; declarations of plugins and bundled libraries are in `tests/phpstan/`. Being adopted: the run is not clean yet, so report only errors your change introduces |
 | Changed rendered HTML or JS | `npm run status:scan -- <baseUrl>` | Needs a reachable site and Playwright (`npm run status:scan:install-browser`) |
 | Changed rendered HTML | `npm run html:scan -- <baseUrl>` (`html:scan:gate` fails on errors) | Needs a reachable site, Java 8+, `vnu-jar` and Playwright |
 | Changed templates, styles, scripts, forms | `npm run pa11y:scan` | Needs a reachable site (`PA11Y_BASE_URL`); URL list in `tests/e2e/pa11y-report/`; complements manual keyboard checks |

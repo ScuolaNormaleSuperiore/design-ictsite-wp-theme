@@ -70,10 +70,9 @@ Do not install or enable skills without the operator's authorization.
 
 ### Relevance for this project
 This theme is a **classic** WordPress theme: no `theme.json`, no `block.json`, no `templates/` or `parts/`
-directories, no custom Gutenberg blocks, no PHPStan configuration (the package is installed as a
-dev dependency but is not part of the quality gate: do not run it until it is adopted, because
-without WordPress stubs it reports false errors). The quality gate is PHPCS through
-`composer run lint:php`, and the autocomplete backend uses `admin-ajax.php` rather than
+directories, no custom Gutenberg blocks. The quality gate is PHPCS through `composer run lint:php`;
+PHPStan is being adopted one level at a time (`composer run lint:phpstan`, see `Verification` in
+`AGENTS/CODING_STANDARDS.md`). The autocomplete backend uses `admin-ajax.php` rather than
 `register_rest_route()`.
 
 | Task at hand | Skill to consider |

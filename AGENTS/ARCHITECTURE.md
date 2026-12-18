@@ -113,7 +113,7 @@ Manager classes live in `classes/` as `class-dis-<name>manager.php` and define t
 - Custom fields: ACF
 - Frontend framework: Bootstrap Italia
 - Build/tooling: see `package.json`
-- Code quality: PHPCS
+- Code quality: PHPCS, PHPStan (being adopted)
 
 
 ## Commands
@@ -126,6 +126,7 @@ Manager classes live in `classes/` as `class-dis-<name>manager.php` and define t
   - `npm run update_layout_linux`
 - Validation and maintenance commands mentioned in the repository:
   - `composer run lint:php`
+  - `composer run lint:phpstan` (PHPStan, configuration in `phpstan.neon.dist`, stubs in `tests/phpstan/`)
   - `publiccode-parser publiccode.yml`
 - Docker demo flow documented in `README.md`:
   - `docker build -t demoict-img -f SETUP/Docker/Dockerfile .`

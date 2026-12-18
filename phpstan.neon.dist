@@ -1,0 +1,36 @@
+# PHPStan configuration of the theme. This is the versioned file: a local phpstan.neon,
+# ignored by Git, takes precedence when present.
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+  # The level is raised one step at a time and never lowered. No baseline: see tests/phpstan/README.md.
+  level: 0
+  phpVersion: 80300
+  parallel:
+    maximumNumberOfProcesses: 1
+  # Constants whose value depends on the runtime context.
+  dynamicConstantNames:
+    - ABSPATH
+    - CMB2_VERSION
+    - WP_USE_THEMES
+  scanFiles:
+    - tests/phpstan/theme-runtime-stubs.php
+    - tests/phpstan/polylang-stubs.php
+    - tests/phpstan/third-party-stubs.php
+  # Every first-party PHP file of the theme; third-party, generated and tooling files are excluded below.
+  paths:
+    - .
+  excludePaths:
+    analyseAndScan:
+      - vendor/*
+      - inc/vendor/*
+      - node_modules/*
+      - tests/*
+      - languages/*
+      - SETUP/*
+      - DEV/*
+      - DOC/*
+      - AGENTS/*
+      - assets/*
+      - admin/*
