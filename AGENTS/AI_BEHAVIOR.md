@@ -24,9 +24,56 @@ Operational rules for AI assistants working on this codebase.
 - After each change, run appropriate syntax/lint checks and search for orphan
   references. State anything that could not be verified in the final report.
 - For coding/security/style specifics, follow `AGENTS/CODING_STANDARDS.md`.
+- When planning, changing or fixing code, follow `Test-driven workflow` below.
 - Before starting a task, check whether an available WordPress skill covers it; see `Official WordPress Skills` below.
 - During PHPCS remediation, never weaken rules in `phpcs.xml.dist` to silence unresolved findings. If a finding cannot be fixed safely in code, report it in the output and ask the user whether to add/update an entry in `AGENTS/ISSUES_TODO.md`.
 - **Always present issue lists as numbered lists** so the user can reference an issue by its number (e.g. "fix #3"). This applies everywhere: inline summaries, issue-trigger output, and any ad-hoc issue recap. Summary matrices remain tables.
+
+
+## Test-driven workflow
+Automated tests are part of planning, changing and fixing code in this project.
+
+### Test levels
+| Level | Command | Status |
+|---|---|---|
+| Unit (PHPUnit + Brain Monkey, no WordPress) | `composer run test:unit` | Available; runs in seconds |
+| Integration (WordPress test suite, real database) | — | Not available yet: planned with Docker |
+| End-to-end (browser) | — | Not available yet: planned with Docker. The scanners of `tests/e2e/` are site-wide quality checks, not tests of a change |
+
+A level counts only when its suite can run in the current environment; when it cannot, say so: never
+write "verified" for a check that did not run. Until integration tests exist, behavior that needs
+WordPress (queries, ACF, Polylang, permissions, AJAX, rendered templates) is verified by hand on the
+local site, and the report says which pages or requests were checked.
+
+### What a unit test can cover
+- **Pure logic, no mocks**: text and date helpers, validation of request values against allowlists,
+  configuration tables of `config-theme.php`, and the contract tests on release files, configurations
+  and documents. The code receives its data as arguments.
+- **Thin wiring, with Brain Monkey**: a helper that calls one or two simple WordPress functions
+  (`wp_strip_all_tags()`, `sanitize_text_field()`, `wp_unslash()`). Never mock `WP_Query`, `$wpdb`,
+  ACF, Polylang, roles or capabilities: code that needs them is not unit-testable; check it by hand and
+  leave it to the integration tests.
+- The theme has no autoloader: a test loads the class file it needs with `require_once`; the bootstrap
+  loads only the constants of `config-theme.php`, never `functions.php`.
+- When logic can move out of WordPress into a pure method, prefer moving it and testing it as a unit.
+
+### Test rules
+1. **Planning.** A plan for a feature, change or fix states which tests will be written or run.
+2. **Baseline.** Before a non-trivial change, run `composer run test:unit`; run it again afterwards.
+3. **Bug fixes** (issue categories `Bug` and `Security`). When the defect is in unit-testable code,
+   first write a test that reproduces it and **fails**; show the failure; fix the code; check that the
+   test passes; keep it as a regression test. Do not write a test that fixes the current wrong behavior
+   as expected (for example the output of a function whose issue is still open): write it with the fix.
+4. **New features and changes.** Add unit tests for the pure logic they introduce or change.
+5. **Failing test.** Stop. Show the failure (assertion, expected, actual) and propose the ways forward:
+   fix the code, update the test, or drop the change. Let the operator decide. Never mark a test
+   skipped or incomplete to make the suite pass without approval.
+6. **Contract tests.** When a contract test fails, a file was updated and another forgotten: fix the
+   data, not the test.
+7. **Resolved issues.** The entry in `AGENTS/ISSUES_RESOLVED.md` names the regression test that was
+   added, or says why none could be added.
+
+How to run single tests and how to add new ones: `tests/README.md` and `tests/unit/README.md`.
 
 
 ## Language Policy
@@ -326,7 +373,7 @@ Mandatory workflow:
    ```
 
 5. Wait for the user's answer, then act:
-   - **correggere** → apply the fix following the standard flow (verify in code → apply minimal edit → run `php -l` / `composer run lint:php` when available → move the issue from `AGENTS/ISSUES_TODO.md` to `AGENTS/ISSUES_RESOLVED.md` with resolution date + fix summary). Never weaken `phpcs.xml.dist`. If the fix turns out to be risky or non-trivial, warn the user and ask for explicit confirmation before proceeding.
+   - **correggere** → apply the fix following the standard flow (verify in code → for `Bug` and `Security` issues, write the failing test first when the code is unit-testable (`Test-driven workflow`) → apply minimal edit → run `php -l` / `composer run lint:php` / `composer run test:unit` when available → move the issue from `AGENTS/ISSUES_TODO.md` to `AGENTS/ISSUES_RESOLVED.md` with resolution date + fix summary). Never weaken `phpcs.xml.dist`. If the fix turns out to be risky or non-trivial, warn the user and ask for explicit confirmation before proceeding.
    - **trascurare** → skip only: leave the issue unchanged in `AGENTS/ISSUES_TODO.md` and move to the next one (it may reappear in a future run).
    - **abbassare priorità** → lower the severity by exactly one level (`CRITICAL→HIGH`, `HIGH→MEDIUM`, `MEDIUM→LOW`; a `LOW` stays `LOW` and is only skipped), update the `[SEVERITY]` tag in `AGENTS/ISSUES_TODO.md`, then move to the next issue.
 6. After each action, immediately present the next issue in the queue. Continue until the queue is empty or the user asks to stop.
@@ -496,7 +543,8 @@ Always write severities in uppercase: in issue titles, tables, summaries and the
 When an issue is resolved:
 1. Move it from `AGENTS/ISSUES_TODO.md` to `AGENTS/ISSUES_RESOLVED.md`.
 2. Add `Resolution date` and `Fix summary`.
-3. Add commit/PR references when available.
+3. Name the regression test, or say why none could be added (`Test-driven workflow`).
+4. Add commit/PR references when available.
 
 
 ## Documentation and AGENTS Update Matrix
@@ -522,7 +570,8 @@ If a required check fails and cannot be fixed safely in scope, add/update an iss
 
 ## Definition of Done
 Before marking work complete:
-- Run the checks listed in `Verification` in `AGENTS/CODING_STANDARDS.md` that match the change (at minimum `composer run lint:php` when environment/dependencies are available).
+- Run the checks listed in `Verification` in `AGENTS/CODING_STANDARDS.md` that match the change (at minimum `composer run lint:php` and `composer run test:unit` when environment/dependencies are available).
+- Follow `Test-driven workflow`: bug fixes have their regression test when the code is unit-testable, and the suite is green.
 - Re-check changed templates/components for escaping and structural validity.
 - Update issue tracking (`AGENTS/ISSUES_TODO.md` / `AGENTS/ISSUES_RESOLVED.md`) when applicable.
 - Update AGENTS docs affected by the change (`AGENTS/PROJECT.md`, `AGENTS/ARCHITECTURE.md`, `AGENTS/CODING_STANDARDS.md`, `AGENTS/AI_BEHAVIOR.md`, `AGENTS/AI_BOOTSTRAP.md` as needed).

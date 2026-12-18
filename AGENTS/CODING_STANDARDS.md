@@ -254,7 +254,7 @@ references:
 
 ## Verification
 
-Write testable code (small units, clear dependencies) and add tests for non-trivial logic when practical.
+Write testable code (small units, clear dependencies, pure logic separated from WordPress calls). When and how to write tests is in `Test-driven workflow` in `AGENTS/AI_BEHAVIOR.md`.
 
 Pick the checks that match the change, run them, and report which ones could not run and why. Never state that something was verified when the check did not run. The canonical command list is in `AGENTS/ARCHITECTURE.md`. `phpcs.xml.dist` excludes third-party, generated, and tooling files, including the demo environment in `SETUP/Docker/` (see `Third-Party, Generated and Exported Files` in `AGENTS/AI_BEHAVIOR.md`); never add first-party theme code to its exclusions to silence a finding.
 
@@ -262,10 +262,11 @@ Pick the checks that match the change, run them, and report which ones could not
 |---|---|---|
 | Any PHP file | `php -l <file>` | Syntax only |
 | Any PHP, CSS or SCSS file | `composer run lint:php` (whole theme) or `npm run lint:php:file -- <file>` | PHPCS with `phpcs.xml.dist`; fix with `composer run lint:php:fix`; never weaken the ruleset |
+| Any PHP file, `config-theme.php`, release files (`style.css`, `VERSION.txt`, `package.json`, `publiccode.yml`, `CHANGELOG.md`), `phpstan.neon.dist`, `.gitignore`, `composer.json`, AGENTS and developer documents | `composer run test:unit` | Unit and contract tests (PHPUnit and Brain Monkey, no WordPress); must pass. A failing contract test means a file was updated and another forgotten: fix the data, not the test. See `tests/README.md` |
 | Any PHP file | `composer run lint:phpstan` | PHPStan at the level set in `phpstan.neon.dist` (currently 6; never lowered). No baseline and a clean run: any error is introduced by the change and must be fixed, preferably by correcting PHPDoc rather than native types. Declarations of plugins and bundled libraries are in `tests/phpstan/` |
 | Changed rendered HTML or JS | `npm run status:scan -- <baseUrl>` | Needs a reachable site and Playwright (`npm run status:scan:install-browser`) |
 | Changed rendered HTML | `npm run html:scan -- <baseUrl>` (`html:scan:gate` fails on errors) | Needs a reachable site, Java 8+, `vnu-jar` and Playwright |
 | Changed templates, styles, scripts, forms | `npm run pa11y:scan` | Needs a reachable site (`PA11Y_BASE_URL`); URL list in `tests/e2e/pa11y-report/`; complements manual keyboard checks |
 | SCSS changed | `npm run create_layout`, then `update_layout_win` or `update_layout_linux` | Regenerates the minified CSS |
 
-Scanners write into git-ignored `reports/` folders. No automated test suite exists for PHP logic.
+Scanners write into git-ignored `reports/` folders. Only the unit suite exists for PHP logic: behavior that needs WordPress is checked by hand on a local site until the integration tests exist.

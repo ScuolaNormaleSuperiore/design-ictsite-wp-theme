@@ -1197,9 +1197,9 @@ class DIS_OptionsManager {
 	 * Wrapper function around cmb2_get_option
 	 *
 	 * @since  0.1.0
-	 * @param  string $key           Options array key
-	 * @param  string $option_key    Option group key
-	 * @param  mixed  $default_value Optional default value
+	 * @param  string $key           Options array key.
+	 * @param  string $option_key    Option group key.
+	 * @param  mixed  $default_value Optional default value.
 	 * @return mixed                 Option value
 	 */
 	public static function dis_get_option( $key, $option_key, $default_value = false ) {

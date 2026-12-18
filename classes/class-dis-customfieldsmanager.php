@@ -17,9 +17,9 @@ class DIS_CustomFieldsManager {
 	/**
 	 * Wrapper around ACF get_field().
 	 *
-	 * @param string     $selector Field selector.
-	 * @param int|bool   $post_id Post ID or false.
-	 * @param bool       $format_value Whether to format the value.
+	 * @param string   $selector Field selector.
+	 * @param int|bool $post_id Post ID or false.
+	 * @param bool     $format_value Whether to format the value.
 	 * @return mixed
 	 */
 	public static function get_field( $selector, $post_id = false, $format_value = true ) {

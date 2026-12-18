@@ -3,11 +3,14 @@
  * Section with the useful links menu of the footer.
  *
  * @package Design_ICT_Site
- *
- * @var array{locations: array<string, int>} $args Arguments passed by get_template_part().
  */
 
-require_once DIS_THEME_PATH . '/inc/walkers/useful-links-menu-walker.php';
+/**
+ * Arguments passed by get_template_part().
+ *
+ * @var array{locations: array<string, int>} $args
+ */
+require_once DIS_THEME_PATH . '/inc/walkers/class-dis-useful-links-walker.php';
 
 $dis_locations = $args['locations'];
 $dis_location  = USEFUL_LINKS_LOCATION_SLUG;
@@ -19,8 +22,8 @@ if ( has_nav_menu( $dis_location ) ) {
 		return;
 	}
 
-	$dis_menu_items  = wp_get_nav_menu_items( $dis_custom_menu->term_id, array( 'order' => 'DESC' ) );
-	$dis_menu_items  = $dis_menu_items ? $dis_menu_items : array();
+	$dis_menu_items = wp_get_nav_menu_items( $dis_custom_menu->term_id, array( 'order' => 'DESC' ) );
+	$dis_menu_items = $dis_menu_items ? $dis_menu_items : array();
 
 	if ( count( $dis_menu_items ) > 0 ) {
 		?>
@@ -32,7 +35,7 @@ if ( has_nav_menu( $dis_location ) ) {
 					'theme_location' => $dis_location,
 					'depth'          => 0,
 					'menu_class'     => 'footer-list',
-					'walker'         => new Useful_Links_Walker(),
+					'walker'         => new DIS_Useful_Links_Walker(),
 				)
 			);
 			?>

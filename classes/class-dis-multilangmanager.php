@@ -70,7 +70,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Retrieves the default language of the site.
 	 *
-	 * @param string $type
+	 * @param string $type Language property to return.
 	 * @return string
 	 */
 	public static function get_current_language( $type = 'slug' ) {
@@ -210,7 +210,7 @@ class DIS_MultiLangManager {
 						'url'  => get_permalink( $post ),
 					),
 				);
-			foreach ( $languages_list as $lang_slug ) {
+				foreach ( $languages_list as $lang_slug ) {
 					if ( ( $lang_slug !== $current_language ) && array_key_exists( $lang_slug, $traduzioni ) ) {
 						array_push(
 							$selectors,
@@ -220,7 +220,7 @@ class DIS_MultiLangManager {
 							)
 						);
 					}
-			}
+				}
 		}
 		return $selectors;
 	}
@@ -407,7 +407,7 @@ class DIS_MultiLangManager {
 	 */
 	private static function get_language_url_prefix( $language_slug ) {
 		if ( ! function_exists( 'pll_home_url' ) ) {
-			return $language_slug === self::get_default_language() ? '' : $language_slug;
+			return self::get_default_language() === $language_slug ? '' : $language_slug;
 		}
 
 		$home_path     = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
@@ -442,9 +442,11 @@ class DIS_MultiLangManager {
 
 		if ( $locale && function_exists( 'switch_to_locale' ) ) {
 			switch_to_locale( $locale );
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Source slugs are declared as literals in config-theme.php.
 			$slug = _x( $sources[ $post_type ], 'DIS_PostTypeSlugs', 'design_ict_site' );
 			restore_previous_locale();
 		} else {
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Source slugs are declared as literals in config-theme.php.
 			$slug = _x( $sources[ $post_type ], 'DIS_PostTypeSlugs', 'design_ict_site' );
 		}
 
@@ -475,7 +477,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Retrieve a page given the 'DIS_ActivationItems' label used in dis_translate_data.
 	 *
-	 * @param string $label
+	 * @param string $label Activation item label.
 	 * @return object|null
 	 */
 	public static function get_page_by_label( string $label ) {
@@ -483,7 +485,9 @@ class DIS_MultiLangManager {
 			array_unique(
 				array(
 					dis_translate_data()[ $label ] ?? '',
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 					_x( $label, 'DIS_ActivationItems', 'design_ict_site' ),
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 					_x( $label, 'DIS_ActivationItems', 'design_ict_site' ),
 					$label,
 				)
@@ -503,10 +507,11 @@ class DIS_MultiLangManager {
 	/**
 	 * Get the link of a standard page given the slug.
 	 *
-	 * @param string $page_slug
+	 * @param string $page_slug Page slug.
 	 * @return string
 	 */
 	public static function get_page_link( $page_slug ) {
+		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 		$slug_trans = _x( $page_slug, 'DIS_ActivationItems', 'design_ict_site' );
 		$post       = get_page_by_path( $slug_trans, OBJECT, 'page' );
 		if ( ! $post ) {
@@ -518,7 +523,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Get the archive page url given the content-type in the right language.
 	 *
-	 * @param string $type
+	 * @param string $type Post type.
 	 * @return string
 	 */
 	public static function get_archive_link( $type ) {
@@ -556,7 +561,7 @@ class DIS_MultiLangManager {
 	/**
 	 * Map a post type to its archive-page activation label.
 	 *
-	 * @param string $type
+	 * @param string $type Post type.
 	 * @return string
 	 */
 	private static function get_archive_page_label( $type ) {

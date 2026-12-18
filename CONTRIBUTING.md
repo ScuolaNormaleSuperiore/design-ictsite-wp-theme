@@ -57,11 +57,13 @@ Run the checks relevant to your change from the theme root:
 
 - `composer run lint:php` for PHP coding standards;
 - `composer run lint:phpstan` for PHP static analysis (must report no errors);
+- `composer run test:unit` for the unit and contract tests (must pass; a bug fix adds a test that
+  reproduces the defect when the code is unit-testable);
 - `npm run status:scan -- https://your-site.example` for runtime status checks;
 - `npm run html:scan:gate -- https://your-site.example` for rendered HTML validation;
 - `npm run pa11y:scan` for the configured accessibility pages.
 
-See the [README.md](README.md#testing-and-quality-checks) and
+See the [README.md](README.md#testing-and-quality-checks), `tests/README.md` and
 `tests/e2e/*/README.md` for prerequisites and detailed usage.
 
 ## Pull requests

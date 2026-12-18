@@ -6,103 +6,6 @@
  */
 
 /**
- * A node of the site map tree.
- */
-class DIS_TreeItem {
-	/**
-	 * Label shown in the site map.
-	 *
-	 * @var string
-	 */
-	public string $name;
-
-	/**
-	 * Slug of the node.
-	 *
-	 * @var string
-	 */
-	public string $slug;
-
-	/**
-	 * URL of the node.
-	 *
-	 * @var string
-	 */
-	public string $link;
-
-	/**
-	 * Whether the link points outside the site.
-	 *
-	 * @var bool
-	 */
-	public bool $external;
-
-	/**
-	 * Child nodes.
-	 *
-	 * @var DIS_TreeItem[]
-	 */
-	public array $children;
-
-	/**
-	 * Build a site map node.
-	 *
-	 * @param string         $name     Label shown in the site map.
-	 * @param string         $slug     Slug of the node.
-	 * @param string         $link     URL of the node.
-	 * @param bool           $external Whether the link points outside the site.
-	 * @param DIS_TreeItem[] $children Child nodes.
-	 */
-	public function __construct( $name, $slug, $link, $external = false, $children = array() ) {
-		$this->name     = $name;
-		$this->slug     = $slug;
-		$this->link     = $link;
-		$this->external = $external;
-		$this->children = $children;
-	}
-}
-
-/**
- * A step of the breadcrumb.
- */
-class DIS_BreadItem {
-	/**
-	 * Label of the step.
-	 *
-	 * @var string
-	 */
-	public string $label;
-
-	/**
-	 * URL of the step; empty for the current page.
-	 *
-	 * @var string
-	 */
-	public string $url;
-
-	/**
-	 * CSS class of the step.
-	 *
-	 * @var string
-	 */
-	public string $css_class;
-
-	/**
-	 * Build a breadcrumb step.
-	 *
-	 * @param string $label     Label of the step.
-	 * @param string $url       URL of the step; empty for the current page.
-	 * @param string $css_class CSS class of the step.
-	 */
-	public function __construct( $label, $url, $css_class ) {
-		$this->label     = $label;
-		$this->url       = $url;
-		$this->css_class = $css_class;
-	}
-}
-
-
-/**
  * The manager for the site contents.
  */
 class DIS_NavigationManager {
@@ -125,7 +28,7 @@ class DIS_NavigationManager {
 	/**
 	 * Return the path of the breadcrumb.
 	 *
-	 * @param mixed $post
+	 * @param mixed $post Current post.
 	 * @return object[]
 	 */
 	public static function build_content_path( $post ) {
@@ -139,7 +42,7 @@ class DIS_NavigationManager {
 				case DIS_DEFAULT_PAGE:
 					$post_parent  = $post->post_parent;
 					$post_parents = array();
-					while ( $post_parent !== 0 ) {
+					while ( 0 !== $post_parent ) {
 						$post_tmp = get_post( $post_parent );
 						if ( ! $post_tmp instanceof WP_Post ) {
 							// Parent missing/trashed: stop walking the chain.
@@ -393,6 +296,7 @@ class DIS_NavigationManager {
 		header( 'Content-Type: application/xml; charset=' . get_bloginfo( 'charset' ) );
 
 		if ( 'index' === $sitemap_type ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The XML renderer escapes every URL with esc_xml().
 			echo self::render_sitemap_index_xml();
 			exit;
 		}
@@ -407,6 +311,7 @@ class DIS_NavigationManager {
 		}
 
 		DIS_MultiLangManager::switch_language( $lang );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The XML renderer escapes every URL with esc_xml().
 		echo self::render_sitemap_xml( self::get_sitemap_tree() );
 		exit;
 	}
@@ -604,7 +509,7 @@ class DIS_NavigationManager {
 			return new DIS_TreeItem(
 				$menu_item->title,
 				sanitize_title( $menu_item->title ),
-				$menu_item->url ?: '',
+				$menu_item->url ? $menu_item->url : '',
 				true
 			);
 		}
@@ -726,15 +631,6 @@ class DIS_NavigationManager {
 		}
 	}
 }
-
-if ( ! function_exists( 'dis_render_sitemap_html' ) ) {
-	/**
-	 * Public renderer for the sitemap HTML output.
-	 *
-	 * @param DIS_TreeItem[]|null $tree Optional sitemap tree.
-	 * @return string
-	 */
-	function dis_render_sitemap_html( ?array $tree = null ) {
-		return DIS_NavigationManager::render_sitemap_html( $tree );
-	}
-}
+require_once __DIR__ . '/class-dis-treeitem.php';
+require_once __DIR__ . '/class-dis-breaditem.php';
+require_once __DIR__ . '/../inc/sitemap-render.php';

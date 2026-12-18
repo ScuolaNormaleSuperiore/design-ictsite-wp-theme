@@ -6,49 +6,6 @@
  */
 
 /**
- * Wrapper used for Open Graph metadata rendering.
- */
-class DIS_OG_Wrapper {
-	public string $id           = '';
-	public string $title        = '';
-	public string $shared_title = '';
-	public string $type         = '';
-	public string $description  = '';
-	public string $url          = '';
-	public string $locale       = '';
-	public string $site_title   = '';
-	public string $site_tagline = '';
-	public string $image        = '';
-	public string $img_width    = '';
-	public string $img_height   = '';
-	public string $img_type     = '';
-	public string $site_url     = '';
-	public string $domain       = '';
-}
-
-/**
- * Wrapper used for generic search result rendering.
- */
-class DIS_Search_Wrapper {
-	public string $id            = '';
-	public string $title         = '';
-	public string $description   = '';
-	public string $slug          = '';
-	public string $link          = '';
-	public string $date          = '';
-	public string $long_date     = '';
-	public string $content_type  = '';
-	public string $type          = '';
-	public string $type_link     = '';
-	public string $category      = '';
-	public string $category_link = '';
-	public string $image_url     = '';
-	public string $image_alt     = '';
-	public string $image_title   = '';
-}
-
-
-/**
  * The manager for the site contents.
  */
 class DIS_ContentsManager {
@@ -413,7 +370,7 @@ class DIS_ContentsManager {
 	/**
 	 * Return ICT people.
 	 *
-	 * @param string $order
+	 * @param string $order Sort order.
 	 * @return WP_Post[]
 	 */
 	public static function get_person_list( $order = 'title' ) {
@@ -434,8 +391,8 @@ class DIS_ContentsManager {
 	/**
 	 * Return generic post type list.
 	 *
-	 * @param string               $post_type
-	 * @param string               $order
+	 * @param string               $post_type Post type.
+	 * @param string               $order     Sort order.
 	 * @param array<string, mixed> $params    Optional filters: taxonomy, terms, search_string.
 	 * @return WP_Post[]
 	 */
@@ -531,7 +488,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get service list order by title or by priority-title.
 	 *
-	 * @param string   $order      ( 'title' || 'priority' )
+	 * @param string   $order      Sort by title or priority.
 	 * @param int|null $cluster_id Keep only the services of this cluster.
 	 * @return WP_Post[]
 	 */
@@ -608,7 +565,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get service list order by the status of the user.
 	 *
-	 * @param string $status
+	 * @param string $status User status.
 	 * @return WP_Post[]
 	 */
 	public static function get_service_list_by_user_status( $status ) {
@@ -740,7 +697,7 @@ class DIS_ContentsManager {
 	/**
 	 * Get page anchestor.
 	 *
-	 * @param WP_Post $page
+	 * @param WP_Post $page Page to inspect.
 	 * @return int
 	 */
 	public static function get_page_anchestor_id( $page ) {
@@ -931,7 +888,7 @@ class DIS_ContentsManager {
 	 * Get the string of the objects.
 	 *
 	 * @param WP_Post[]|false|null|string $posts     Posts, or the empty value of an unset field.
-	 * @param boolean                     $with_link
+	 * @param boolean                     $with_link Whether to include links.
 	 * @return string
 	 */
 	public static function get_string_list_from_posts( $posts, $with_link = false ): string {
@@ -958,7 +915,7 @@ class DIS_ContentsManager {
 	 * Get a string of topics with the link.
 	 *
 	 * @param WP_Term[]|false|WP_Error|null $terms     Terms, as get_the_terms() returns them.
-	 * @param boolean                      $with_link
+	 * @param boolean                       $with_link Whether to include links.
 	 * @return string
 	 */
 	public static function get_topic_string_from_terms( $terms, $with_link = false ): string {
@@ -998,28 +955,36 @@ class DIS_ContentsManager {
 	 * Strip the tags from a text and truncate it, adding an ellipsis.
 	 *
 	 * @param string $text  Text to clean.
-	 * @param int    $size  Maximum length.
-	 * @param bool   $split Whether to cut at $size bytes; otherwise cut at the last space within $size characters.
+	 * @param int    $size  Maximum length, in characters.
+	 * @param bool   $split Whether to cut at exactly $size characters; otherwise cut at the last space within $size characters.
 	 * @return string
 	 */
 	public static function clean_and_truncate_text( $text, $size = 500, $split = false ) {
-		// Remove HTML tags.
-		$clean_text = wp_strip_all_tags( $text );
-		// Truncate tags.
-		if ( strlen( $clean_text ) > $size ) {
-			if ( $split ) {
-				$truncated_text = substr( $clean_text, 0, $size ) . '...';
-			} else {
-				$truncated_text = mb_substr( $clean_text, 0, $size );
-				$last_space     = mb_strrpos( $truncated_text, ' ' );
-				if ( false !== $last_space ) {
-					$truncated_text = mb_substr( $truncated_text, 0, $last_space ) . '...';
-				}
-			}
-		} else {
-			$truncated_text = $clean_text;
+		return self::truncate_text( wp_strip_all_tags( $text ), $size, $split );
+	}
+
+	/**
+	 * Truncate a plain text, adding an ellipsis when it is cut. The text is not otherwise changed.
+	 *
+	 * Lengths are counted in characters, not bytes, so accented letters are never split.
+	 *
+	 * @param string $text  Plain text.
+	 * @param int    $size  Maximum length, in characters.
+	 * @param bool   $split Whether to cut at exactly $size characters; otherwise cut at the last space within $size characters, or at $size when there is none.
+	 * @return string
+	 */
+	public static function truncate_text( $text, $size, $split = false ) {
+		if ( mb_strlen( $text ) <= $size ) {
+			return $text;
 		}
-		return $truncated_text;
+		$truncated_text = mb_substr( $text, 0, $size );
+		if ( ! $split ) {
+			$last_space = mb_strrpos( $truncated_text, ' ' );
+			if ( false !== $last_space ) {
+				$truncated_text = mb_substr( $truncated_text, 0, $last_space );
+			}
+		}
+		return $truncated_text . '...';
 	}
 
 	/**
@@ -1125,8 +1090,9 @@ class DIS_ContentsManager {
 
 		// Single aggregated query instead of one WP_Query per post type.
 		$placeholders = implode( ', ', array_fill( 0, count( $slugs ), '%s' ) );
-		$rows = $wpdb->get_results(
+		$rows         = $wpdb->get_results(
 			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The placeholder list contains only generated %s tokens; values are prepared below.
 				"SELECT post_type, COUNT(*) AS total FROM {$wpdb->posts} WHERE post_type IN ($placeholders) AND post_status = 'publish' GROUP BY post_type",
 				$slugs
 			)
@@ -1208,8 +1174,9 @@ class DIS_ContentsManager {
 
 		// Step 2: get distinct post_types for those IDs with a single lightweight query.
 		$placeholders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
-		$post_types = $wpdb->get_col(
+		$post_types   = $wpdb->get_col(
 			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The placeholder list contains only generated %d tokens; values are prepared below.
 				"SELECT DISTINCT post_type FROM {$wpdb->posts} WHERE ID IN ($placeholders)",
 				$ids
 			)
@@ -1242,6 +1209,13 @@ class DIS_ContentsManager {
 		return null;
 	}
 
+	/**
+	 * Format a date for display.
+	 *
+	 * @param string $date_str Date to format.
+	 * @param bool   $include_year Whether to include the year.
+	 * @return string
+	 */
 	public static function format_long_date( string $date_str, bool $include_year = true ): string {
 		if ( '' === $date_str ) {
 			return '';
@@ -1275,7 +1249,7 @@ class DIS_ContentsManager {
 	/**
 	 * Wrap a specific content type into a generic Search Wrapper.
 	 *
-	 * @param mixed $post
+	 * @param mixed $post Search result post.
 	 * @return DIS_Search_Wrapper
 	 */
 	public static function wrap_search_result( $post ): DIS_Search_Wrapper {
@@ -1307,7 +1281,7 @@ class DIS_ContentsManager {
 	/**
 	 * Wrap a DIS-Event.
 	 *
-	 * @param mixed $post
+	 * @param mixed $post Event post.
 	 * @return DIS_Search_Wrapper
 	 */
 	private static function wrap_event( $post ): DIS_Search_Wrapper {
@@ -1471,3 +1445,6 @@ class DIS_ContentsManager {
 		return $query->posts;
 	}
 }
+
+require_once __DIR__ . '/class-dis-og-wrapper.php';
+require_once __DIR__ . '/class-dis-search-wrapper.php';

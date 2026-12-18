@@ -58,8 +58,9 @@ into public documentation):
 
 
 
-## Automated Quality Checks (tests/e2e/)
+## Automated Quality Checks (tests/)
 
+- `tests/unit/` contains the PHPUnit unit and contract tests (`composer run test:unit`); integration and end-to-end tests of WordPress behavior do not exist yet.
 - `tests/e2e/` contains runtime status, HTML validation, and accessibility checks.
 - `package.json` provides layout build commands:
   - `npm run create_layout`
@@ -70,7 +71,7 @@ into public documentation):
   - `npm run html:scan -- <baseUrl>`
   - `npm run html:scan:gate -- <baseUrl>`
   - `npm run pa11y:scan`
-- AGENTS instructions indicate `composer run lint:php` (PHPCS) and `composer run lint:phpstan` (PHPStan) as the PHP quality gates.
+- AGENTS instructions indicate `composer run lint:php` (PHPCS) and `composer run lint:phpstan` (PHPStan) as the PHP quality gates, together with `composer run test:unit`.
 - The repository also includes `.github/workflows/scorecard.yml` for OpenSSF Scorecard analysis and git hooks under `.githooks/`.
 
 ## License

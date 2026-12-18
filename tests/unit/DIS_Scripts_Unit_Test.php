@@ -30,6 +30,8 @@ class DIS_Scripts_Unit_Test extends DIS_Unit_Test_Case {
 		'CONTRIBUTING.md',
 		'SECURITY.md',
 		'tests/phpstan/README.md',
+		'tests/README.md',
+		'tests/unit/README.md',
 	);
 
 	/**

@@ -16,8 +16,8 @@ $dis_query             = null;
 // Check pagination parameters.
 $dis_posts_per_page  = strval( DIS_ITEMS_PER_PAGE_EVEN );
 $dis_per_page_values = DIS_ITEMS_PER_PAGE_VALUES_EVEN;
-$dis_posts_per_page = DIS_ContentsManager::get_validated_per_page( $dis_per_page_values, $dis_posts_per_page );
-$dis_current_page = isset( $_GET['num_page'] ) ? max( 1, intval( sanitize_text_field( wp_unslash( $_GET['num_page'] ) ) ) ) : 1;
+$dis_posts_per_page  = DIS_ContentsManager::get_validated_per_page( $dis_per_page_values, $dis_posts_per_page );
+$dis_current_page    = isset( $_GET['num_page'] ) ? max( 1, intval( sanitize_text_field( wp_unslash( $_GET['num_page'] ) ) ) ) : 1;
 
 // Set and format the filters for the query.
 if ( isset( $_GET['isreset'] ) && 'yes' === sanitize_text_field( wp_unslash( $_GET['isreset'] ) ) ) {
@@ -26,7 +26,7 @@ if ( isset( $_GET['isreset'] ) && 'yes' === sanitize_text_field( wp_unslash( $_G
 	$dis_searchable_ct     = $dis_default_ct_list;
 } else {
 	if ( isset( $_GET['selected_contents'] ) ) {
-		$dis_raw = wp_unslash( $_GET['selected_contents'] );
+		$dis_raw = map_deep( wp_unslash( $_GET['selected_contents'] ), 'sanitize_text_field' );
 		if ( is_array( $dis_raw ) ) {
 			$dis_selected_contents = array_map( 'sanitize_text_field', $dis_raw );
 		} else {

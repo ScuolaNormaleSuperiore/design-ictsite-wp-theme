@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Register the theme's required plugins.
+ *
+ * @package Design_ICT_Site
+ */
 
 /**
  * Include the TGM_Plugin_Activation class.

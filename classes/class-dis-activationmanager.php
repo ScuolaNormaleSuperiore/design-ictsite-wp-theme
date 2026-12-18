@@ -251,12 +251,14 @@ class DIS_ActivationManager {
 			foreach ( $languages as $lang ) {
 				switch_to_locale( $lang->locale );
 
+				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 				$slug_trans = _x( $pg['content_slug'], 'DIS_ActivationItems', 'design_ict_site' );
 				if ( $slug_trans ) {
 					$check_page  = self::get_content( $slug_trans, $pg['content_type'] );
 					$new_page_id = $check_page ? $check_page->ID : 0;
 					if ( 0 === $new_page_id ) {
 						// Create the page if not exists.
+						// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 						$title_trans = _x( $pg['content_title'], 'DIS_ActivationItems', 'design_ict_site' );
 						if ( $title_trans ) {
 							// Check if a page template exists.
@@ -399,10 +401,12 @@ class DIS_ActivationManager {
 			foreach ( $menu_items as $menu_item ) {
 				if ( ( ! isset( $menu_item['link'] ) ) || ( '' === $menu_item['link'] ) ) {
 					// Link to pages or posts.
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 					$slug_trans = _x( $menu_item['slug'], 'DIS_ActivationItems', 'design_ict_site' );
 					if ( $slug_trans ) {
 						$result = self::get_content( $slug_trans, $menu_item['content_type'] );
 
+						// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 						$title_trans = _x( $menu_item['title'], 'DIS_ActivationItems', 'design_ict_site' );
 						if ( $result ) {
 							$menu_item_id = $result->ID;
@@ -422,6 +426,7 @@ class DIS_ActivationManager {
 					}
 				} else {
 					// External links.
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Activation strings are declared as literals in dis_translate_data().
 					$title_trans = _x( $menu_item['title'], 'DIS_ActivationItems', 'design_ict_site' );
 					if ( $title_trans ) {
 						wp_update_nav_menu_item(

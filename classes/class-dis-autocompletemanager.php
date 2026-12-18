@@ -277,18 +277,8 @@ class DIS_AutocompleteManager {
 		}
 
 		// Limit to DIS_AUTCOMPLETE_MAX_CHARS characters without cutting words in half.
-		if ( strlen( $result ) > DIS_AUTCOMPLETE_MAX_CHARS ) {
-			$result = substr( $result, 0, DIS_AUTCOMPLETE_MAX_CHARS );
-			// Cut at the last space before the DIS_AUTCOMPLETE_MAX_CHARSth character.
-			$last_space = strrpos( $result, ' ' );
-			if ( false !== $last_space ) {
-				$result = substr( $result, 0, $last_space ) . '...';
-			} else {
-				$result .= '...';
-			}
-		}
-
-		return $result;
+		// truncate_text() strips nothing, so decoded text such as "<username>" is kept.
+		return DIS_ContentsManager::truncate_text( $result, DIS_AUTCOMPLETE_MAX_CHARS );
 	}
 
 	/**

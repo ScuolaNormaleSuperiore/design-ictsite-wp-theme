@@ -96,8 +96,8 @@ Manager classes live in `classes/` as `class-dis-<name>manager.php` and define t
 - `classes/class-dis-activationmanager.php` (`DIS_ActivationManager`): admin workflow for recreating theme data such as pages and menus.
 - `classes/class-dis-layoutmanager.php` (`DIS_LayoutManager`): frontend and admin asset loading plus menu registration.
 - `classes/class-dis-multilangmanager.php` (`DIS_MultiLangManager`): Polylang wrapper and translation helpers.
-- `classes/class-dis-contentsmanager.php` (`DIS_ContentsManager`, plus `DIS_OG_Wrapper` and `DIS_Search_Wrapper`): content query helpers, search helpers, homepage data providers, sitemap helpers, and OG data helpers.
-- `classes/class-dis-navigationmanager.php` (`DIS_NavigationManager`, plus `DIS_TreeItem` and `DIS_BreadItem`): breadcrumb and sitemap tree construction.
+- `classes/class-dis-contentsmanager.php` (`DIS_ContentsManager`): content query helpers, search helpers, homepage data providers, sitemap helpers, and OG data helpers. The `DIS_OG_Wrapper` and `DIS_Search_Wrapper` classes live in separate files loaded by the manager.
+- `classes/class-dis-navigationmanager.php` (`DIS_NavigationManager`): breadcrumb and sitemap tree construction. It loads the separate `DIS_TreeItem` and `DIS_BreadItem` classes and the HTML sitemap renderer in `inc/sitemap-render.php`.
 - `classes/class-dis-autocompletemanager.php` (`DIS_AutocompleteManager`): AJAX endpoints and asset wiring for autocomplete features.
 - `classes/class-dis-customfieldsmanager.php` (`DIS_CustomFieldsManager`): static wrapper around ACF `get_field()` and `update_field()`.
 - `classes/class-dis-pwamanager.php` (`DIS_PwaManager`): minimal PWA support. It enqueues `assets/pwa/pwa-register.js` on public pages for logged-out visitors only, and serves the service worker from the site root on `template_redirect` when the `dis_pwa_service_worker` query argument is present.
@@ -127,6 +127,7 @@ Manager classes live in `classes/` as `class-dis-<name>manager.php` and define t
 - Validation and maintenance commands mentioned in the repository:
   - `composer run lint:php`
   - `composer run lint:phpstan` (PHPStan, configuration in `phpstan.neon.dist`, stubs in `tests/phpstan/`)
+  - `composer run test:unit` (PHPUnit and Brain Monkey, configuration in `phpunit.xml.dist`, tests in `tests/unit/`)
   - `publiccode-parser publiccode.yml`
 - Docker demo flow documented in `README.md`:
   - `docker build -t demoict-img -f SETUP/Docker/Dockerfile .`

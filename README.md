@@ -192,6 +192,8 @@ Run these commands from the theme root:
 - `composer run lint:phpstan` — static analysis with PHPStan at the level set in `phpstan.neon.dist`,
   with WordPress stubs and the declarations in `tests/phpstan/`. A local `phpstan.neon`, ignored by Git,
   takes precedence for experiments.
+- `composer run test:unit` — unit and contract tests with PHPUnit and Brain Monkey, without WordPress
+  (see `tests/README.md`).
 - `npm run status:scan -- https://your-site.example` — crawls the sitemap and reports HTTP, PHP,
   JavaScript, resource-loading, and page-performance issues.
 - `npm run html:scan -- https://your-site.example` — validates rendered page HTML with Nu Html Checker.
@@ -199,7 +201,8 @@ Run these commands from the theme root:
   an error code when the result fails, making it suitable for a quality gate.
 - `npm run pa11y:scan` — checks the configured pages for WCAG 2.1 AA accessibility issues.
 
-Detailed scanner instructions are in `tests/e2e/*/README.md`.
+An overview of tests and checks is in `tests/README.md`; detailed scanner instructions are in
+`tests/e2e/*/README.md`.
 
 ## Verify publiccode.yml file
 The ***publiccode.yml*** file is used to publish the project in the [reuse catalog](https://developers.italia.it/it/software/721253b5-4075-4f9f-b16c-eb3eee57cd36). To verify its correctness, you can use this [procedure](https://github.com/italia/publiccode-parser-go).

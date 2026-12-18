@@ -3,11 +3,14 @@
  * Section with the footer menu.
  *
  * @package Design_ICT_Site
- *
- * @var array{locations: array<string, int>} $args Arguments passed by get_template_part().
  */
 
-require_once DIS_THEME_PATH . '/inc/walkers/footer-menu-walker.php';
+/**
+ * Arguments passed by get_template_part().
+ *
+ * @var array{locations: array<string, int>} $args
+ */
+require_once DIS_THEME_PATH . '/inc/walkers/class-dis-footer-menu-walker.php';
 
 $dis_locations = $args['locations'];
 $dis_location  = BOTTOM_FOOTER_LOCATION_SLUG;
@@ -19,8 +22,8 @@ if ( has_nav_menu( $dis_location ) ) {
 		return;
 	}
 
-	$dis_menu_items  = wp_get_nav_menu_items( $dis_custom_menu->term_id, array( 'order' => 'DESC' ) );
-	$dis_menu_items  = $dis_menu_items ? $dis_menu_items : array();
+	$dis_menu_items = wp_get_nav_menu_items( $dis_custom_menu->term_id, array( 'order' => 'DESC' ) );
+	$dis_menu_items = $dis_menu_items ? $dis_menu_items : array();
 
 	if ( count( $dis_menu_items ) > 0 ) {
 		?>
@@ -34,7 +37,7 @@ if ( has_nav_menu( $dis_location ) ) {
 					'menu_class'      => 'it-footer-small-prints-list list-inline mb-0 d-flex flex-column flex-md-row',
 					'container'       => '',
 					'list_item_class' => 'list-inline-item',
-					'walker'          => new Footer_Menu_Walker(),
+					'walker'          => new DIS_Footer_Menu_Walker(),
 				)
 			);
 			?>

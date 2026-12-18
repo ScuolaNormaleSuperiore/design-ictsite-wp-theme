@@ -23,6 +23,7 @@ $dis_pagination_on   = $dis_num_results > intval( $dis_posts_per_page );
 				$dis_prev_label = '<svg class="icon icon-primary" role="img" aria-labelledby="chevron-left"><title id="chevron-left">Chevron Left</title><use href="' . esc_url( DIS_THEME_URL . '/assets/bootstrap-italia/svg/sprites.svg#it-chevron-left' ) . '"></use></svg>';
 				$dis_next_label = '<svg class="icon icon-primary" role="img" aria-labelledby="chevron-right"><title id="chevron-right">Chevron Right</title><use href="' . esc_url( DIS_THEME_URL . '/assets/bootstrap-italia/svg/sprites.svg#it-chevron-right' ) . '"></use></svg>';
 
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() renders escaped links and the labels are trusted SVG markup above.
 				echo paginate_links(
 					array(
 						'base'      => add_query_arg( 'num_page', '%#%' ),
