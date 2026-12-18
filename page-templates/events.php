@@ -71,7 +71,7 @@ $dis_num_results = $dis_query->found_posts;
 					$dis_end_date_lng   = $dis_end_date ? DIS_ContentsManager::format_long_date( $dis_end_date, false ) : '';
 					$dis_category       = null;
 					if ( $dis_categories ) {
-						$dis_category = ( count( $dis_categories ) > 0 ) ? $dis_categories[0] : $dis_categories;
+						$dis_category = $dis_categories[0];
 					}
 					?>
 					<li class="col-12 col-md-6 col-lg-6 mb-3 mb-md-4">

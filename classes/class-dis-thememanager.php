@@ -93,7 +93,7 @@ class DIS_ThemeManager {
 	/**
 	 * The static instance of the ThemeManager.
 	 *
-	 * @var object
+	 * @var self|null
 	 */
 	protected static $instance = null;
 

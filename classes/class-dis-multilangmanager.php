@@ -279,8 +279,8 @@ class DIS_MultiLangManager {
 	/**
 	 * Normalize custom post type links to the slug translated for the post language.
 	 *
-	 * @param string  $post_link The generated permalink.
-	 * @param WP_Post $post      The post object.
+	 * @param string        $post_link The generated permalink.
+	 * @param WP_Post|mixed $post      The post object; other plugins may apply the filter with anything.
 	 * @return string
 	 */
 	public function filter_post_type_link( $post_link, $post ) {

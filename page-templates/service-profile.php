@@ -13,7 +13,7 @@ if ( isset( $_GET['user_status'] ) && ! empty( $_GET['user_status'] ) ) {
 }
 
 $dis_status_taxonomy = $dis_user_status ? get_term_by( 'slug', $dis_user_status, DIS_USER_STATUS_TAXONOMY ) : false;
-$dis_has_user_status = $dis_status_taxonomy && ! is_wp_error( $dis_status_taxonomy );
+$dis_has_user_status = false !== $dis_status_taxonomy;
 
 if ( $dis_has_user_status ) {
 	$dis_services    = DIS_ContentsManager::get_service_list_by_user_status( $dis_user_status );

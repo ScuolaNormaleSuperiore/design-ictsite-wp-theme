@@ -258,9 +258,6 @@ class DIS_AutocompleteManager {
 	 * @return string The desired snippet.
 	 */
 	private function get_post_snippet_by_search( $search_string, $post ) {
-		if ( ! $post instanceof WP_Post ) {
-			return '';
-		}
 		// Remove HTML tags from the content.
 		$content = self::clean_post_body( $post->post_content );
 		// Split the content into sentences.

@@ -34,7 +34,7 @@ if ( $dis_section_enabled ) {
 							$dis_category   = null;
 
 							if ( $dis_categories ) {
-								$dis_category = ( count( $dis_categories ) > 0 ) ? $dis_categories[0] : $dis_categories;
+								$dis_category = $dis_categories[0];
 							}
 							?>
 							<div class="col-12 col-lg-4">

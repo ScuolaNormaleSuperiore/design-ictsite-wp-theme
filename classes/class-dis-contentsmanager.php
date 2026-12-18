@@ -107,8 +107,8 @@ class DIS_ContentsManager {
 			$og_data->description  = $item_desc;
 			$og_data->url          = is_home() ? $site_url : $item_url;
 			$og_data->image        = $item_image;
-			$og_data->img_width    = $has_image && isset( $img_array[1] ) ? $img_array[1] : '0';
-			$og_data->img_height   = $has_image && isset( $img_array[2] ) ? $img_array[2] : '0';
+			$og_data->img_width    = $has_image ? $img_array[1] : '0';
+			$og_data->img_height   = $has_image ? $img_array[2] : '0';
 			$og_data->img_type     = $img_type;
 			$og_data->shared_title = self::build_shared_title( is_home() ? '' : $post->post_title, $site_title );
 		} else {
@@ -235,7 +235,7 @@ class DIS_ContentsManager {
 					'element'  => $item,
 					'children' => array(),
 				);
-			} elseif ( array_key_exists( $item->menu_item_parent, $menu_tree ) && null !== $menu_tree[ $item->menu_item_parent ] ) {
+			} elseif ( array_key_exists( $item->menu_item_parent, $menu_tree ) ) {
 				array_push( $menu_tree[ $item->menu_item_parent ]['children'], $item );
 			}
 		}
@@ -819,8 +819,8 @@ class DIS_ContentsManager {
 	/**
 	 * Get the string of the objects.
 	 *
-	 * @param WP_Post[] $posts
-	 * @param boolean  $with_link
+	 * @param WP_Post[]|false|null|string $posts     Posts, or the empty value of an unset field.
+	 * @param boolean                     $with_link
 	 * @return string
 	 */
 	public static function get_string_list_from_posts( $posts, $with_link = false ): string {
@@ -846,8 +846,8 @@ class DIS_ContentsManager {
 	/**
 	 * Get a string of topics with the link.
 	 *
-	 * @param WP_Term[] $terms
-	 * @param boolean  $with_link
+	 * @param WP_Term[]|false|WP_Error|null $terms     Terms, as get_the_terms() returns them.
+	 * @param boolean                      $with_link
 	 * @return string
 	 */
 	public static function get_topic_string_from_terms( $terms, $with_link = false ): string {

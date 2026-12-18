@@ -69,7 +69,7 @@ if ( ! $post instanceof WP_Post ) {
 				<?php endif; ?>
 
 				<!-- Children list-->
-				<?php if ( $dis_page_children && count( $dis_page_children ) > 0 ) : ?>
+				<?php if ( $dis_page_children ) : ?>
 					<div class="sidebar-linklist-wrapper">
 						<div class="link-list-wrapper">
 							<ul class="link-list">

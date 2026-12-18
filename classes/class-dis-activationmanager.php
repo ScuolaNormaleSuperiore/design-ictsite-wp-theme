@@ -97,12 +97,11 @@ class DIS_ActivationManager {
 		if ( ! current_user_can( DIS_EDIT_THEME_PERMISSION ) ) {
 			return;
 		}
-		if (
-			isset( $_POST['reload_data'] ) &&
-			check_admin_referer( 'dis_reload_nonce_action', 'dis_reload_nonce' )
-		) {
+		if ( isset( $_POST['reload_data'] ) ) {
+			// Dies with a 403 page when the nonce is missing or invalid.
+			check_admin_referer( 'dis_reload_nonce_action', 'dis_reload_nonce' );
 			$result     = self::reload_data();
-			$is_success = is_array( $result ) && isset( $result['status'] ) && 1 === (int) $result['status'];
+			$is_success = isset( $result['status'] ) && 1 === (int) $result['status'];
 			$status     = $is_success ? '1' : '0';
 			$redirect   = add_query_arg(
 				array(
@@ -215,8 +214,8 @@ class DIS_ActivationManager {
 	/**
 	 * Assign a nav menu to its theme location.
 	 *
-	 * @param WP_Term $menu_term Menu term.
-	 * @param string  $menu_location Theme menu location.
+	 * @param WP_Term|false $menu_term     Menu term, or false when the lookup failed.
+	 * @param string        $menu_location Theme menu location.
 	 * @return void
 	 */
 	private static function assign_menu_location( $menu_term, $menu_location ) {
@@ -273,14 +272,14 @@ class DIS_ActivationManager {
 								'post_parent'  => self::get_parent( $pg['content_parent'] ),
 							);
 							// Page creation.
-							$new_page_id = wp_insert_post( $new_page );
+							$new_page_id = wp_insert_post( $new_page, true );
 
-							if ( is_wp_error( $new_page_id ) || empty( $new_page_id ) ) {
+							if ( is_wp_error( $new_page_id ) ) {
 								$msg = sprintf(
 									/* translators: 1: page slug, 2: error message. */
 									__( "Unable to create the page '%1\$s': %2\$s", 'design_ict_site' ),
 									$slug_trans,
-									is_wp_error( $new_page_id ) ? $new_page_id->get_error_message() : __( 'unknown error', 'design_ict_site' )
+									$new_page_id->get_error_message()
 								);
 								array_push( $messages, $msg );
 								continue;
@@ -390,7 +389,7 @@ class DIS_ActivationManager {
 			}
 
 			$menu    = get_term_by( 'id', $menu_id, 'nav_menu' );
-			if ( ! $menu || is_wp_error( $menu ) ) {
+			if ( ! $menu ) {
 				/* translators: %s: menu name. */
 				$msg = sprintf( __( "Unable to load the menu '%s'.", 'design_ict_site' ), $menu_name );
 				array_push( $messages, $msg );

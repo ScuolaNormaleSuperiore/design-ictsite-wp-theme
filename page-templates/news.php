@@ -69,7 +69,7 @@ $dis_num_results = $dis_query->found_posts;
 						$dis_categories = get_the_category( $dis_post->ID );
 						$dis_category   = null;
 						if ( $dis_categories ) {
-							$dis_category = ( count( $dis_categories ) > 0 ) ? $dis_categories[0] : $dis_categories;
+							$dis_category = $dis_categories[0];
 						}
 						?>
 						<!-- SINGLE ITEM -->

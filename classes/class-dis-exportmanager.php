@@ -150,18 +150,16 @@ class DIS_ExportManager {
 			return;
 		}
 
-		if (
-			isset( $_POST['export_faq'] ) &&
-			check_admin_referer( 'export_ict_nonce_action', 'export_ict_nonce' )
-		) {
+		if ( isset( $_POST['export_faq'] ) ) {
+			// Dies with a 403 page when the nonce is missing or invalid.
+			check_admin_referer( 'export_ict_nonce_action', 'export_ict_nonce' );
 			self::export_faq();
 			exit;
 		}
 
-		if (
-			isset( $_POST['export_services'] ) &&
-			check_admin_referer( 'export_ict_nonce_action', 'export_ict_nonce' )
-		) {
+		if ( isset( $_POST['export_services'] ) ) {
+			// Dies with a 403 page when the nonce is missing or invalid.
+			check_admin_referer( 'export_ict_nonce_action', 'export_ict_nonce' );
 			self::export_services();
 			exit;
 		}
