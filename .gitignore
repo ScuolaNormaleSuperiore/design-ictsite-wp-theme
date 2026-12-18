@@ -56,7 +56,6 @@ node_modules
 /vendor/
 # Local PHPStan override of the versioned phpstan.neon.dist.
 /phpstan.neon
-composer.lock
 .composer-cache/
 .composer-home/
 
