@@ -113,7 +113,7 @@ Manager classes live in `classes/` as `class-dis-<name>manager.php` and define t
 - Custom fields: ACF
 - Frontend framework: Bootstrap Italia
 - Build/tooling: see `package.json`
-- Code quality: PHPCS, PHPStan (being adopted)
+- Code quality: PHPCS, PHPStan (level 6, no baseline)
 
 
 ## Commands

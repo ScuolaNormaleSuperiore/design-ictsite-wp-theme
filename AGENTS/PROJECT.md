@@ -70,7 +70,7 @@ into public documentation):
   - `npm run html:scan -- <baseUrl>`
   - `npm run html:scan:gate -- <baseUrl>`
   - `npm run pa11y:scan`
-- AGENTS instructions indicate `composer run lint:php` as the primary PHP quality gate when available.
+- AGENTS instructions indicate `composer run lint:php` (PHPCS) and `composer run lint:phpstan` (PHPStan) as the PHP quality gates.
 - The repository also includes `.github/workflows/scorecard.yml` for OpenSSF Scorecard analysis and git hooks under `.githooks/`.
 
 ## License

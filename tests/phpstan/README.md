@@ -9,7 +9,7 @@ composer run lint:phpstan
 ```
 
 La configurazione è in [`phpstan.neon.dist`](../../phpstan.neon.dist): analizza tutti i file PHP del tema, esclusi codice di terzi,
-file generati e strumenti. Il livello si alza di uno alla volta, man mano che il codice è corretto, e non si abbassa.
+file generati e strumenti. Il livello attuale è 6 e non si abbassa; i livelli 7 e 8 si valuteranno dopo i test di integrazione.
 Chi vuole cambiare qualcosa solo sul proprio computer crea un `phpstan.neon` locale, ignorato da Git, che
 PHPStan legge al posto di quello versionato.
 

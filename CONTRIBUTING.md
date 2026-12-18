@@ -56,6 +56,7 @@ commit, and pull-request conventions.
 Run the checks relevant to your change from the theme root:
 
 - `composer run lint:php` for PHP coding standards;
+- `composer run lint:phpstan` for PHP static analysis (must report no errors);
 - `npm run status:scan -- https://your-site.example` for runtime status checks;
 - `npm run html:scan:gate -- https://your-site.example` for rendered HTML validation;
 - `npm run pa11y:scan` for the configured accessibility pages.

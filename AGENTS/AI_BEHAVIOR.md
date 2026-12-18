@@ -79,9 +79,9 @@ Do not install or enable skills without the operator's authorization.
 
 ### Relevance for this project
 This theme is a **classic** WordPress theme: no `theme.json`, no `block.json`, no `templates/` or `parts/`
-directories, no custom Gutenberg blocks. The quality gate is PHPCS through `composer run lint:php`;
-PHPStan is being adopted one level at a time (`composer run lint:phpstan`, see `Verification` in
-`AGENTS/CODING_STANDARDS.md`). The autocomplete backend uses `admin-ajax.php` rather than
+directories, no custom Gutenberg blocks. The PHP quality gates are PHPCS (`composer run lint:php`)
+and PHPStan at level 6 with no baseline (`composer run lint:phpstan`); see `Verification` in
+`AGENTS/CODING_STANDARDS.md`. The autocomplete backend uses `admin-ajax.php` rather than
 `register_rest_route()`.
 
 | Task at hand | Skill to consider |
@@ -89,7 +89,7 @@ PHPStan is being adopted one level at a time (`composer run lint:phpstan`, see `
 | WP-CLI operations on the local/demo site (options, cache, permalinks, database, cron) | `wp-wpcli-and-ops` |
 | Performance investigation (slow queries, autoloaded options, object cache, profiling) | `wp-performance` |
 | Introducing or debugging real REST routes (`register_rest_route`, controllers, schema) | `wp-rest-api` |
-| Adopting or configuring static analysis alongside PHPCS | `wp-phpstan` |
+| Configuring PHPStan, typing WordPress code, or fixing its findings | `wp-phpstan` |
 | Disposable WordPress instances or demo environments | `wp-playground`, `blueprint` |
 | Structured inspection of an unfamiliar area of the repository | `wordpress-router`, `wp-project-triage` |
 

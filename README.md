@@ -189,6 +189,9 @@ It then lists the available skills and asks what to work on.
 Run these commands from the theme root:
 
 - `composer run lint:php` — checks PHP code against the configured WordPress coding standards.
+- `composer run lint:phpstan` — static analysis with PHPStan at the level set in `phpstan.neon.dist`,
+  with WordPress stubs and the declarations in `tests/phpstan/`. A local `phpstan.neon`, ignored by Git,
+  takes precedence for experiments.
 - `npm run status:scan -- https://your-site.example` — crawls the sitemap and reports HTTP, PHP,
   JavaScript, resource-loading, and page-performance issues.
 - `npm run html:scan -- https://your-site.example` — validates rendered page HTML with Nu Html Checker.

@@ -4,7 +4,7 @@ includes:
   - vendor/szepeviktor/phpstan-wordpress/extension.neon
 
 parameters:
-  # The level is raised one step at a time and never lowered. No baseline: see tests/phpstan/README.md.
+  # Level 6 is the current target; never lower it. No baseline: see tests/phpstan/README.md.
   level: 6
   phpVersion: 80300
   parallel:
