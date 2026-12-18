@@ -53,7 +53,7 @@ the exploitable details of an unfixed or recently fixed vulnerability.
 - Do not commit secrets, API keys, or `.env` files.
 - Never stage `DEV/`, `AGENTS/ISSUES_TODO.md`, `AGENTS/ISSUES_RESOLVED.md` or `AGENTS/CODE_REVIEW_PROGRESS.md`, not even with `git add -f`.
 - Before every commit, scan staged files for sensitive data (for example: API keys, tokens, passwords, private keys, auth headers, cookies, personal data). If potential sensitive data is found, stop the commit flow, report only its type and file/path (never its value), and remove, redact, or revoke the data before proceeding. Never commit sensitive data, even with user confirmation.
-- `.githooks/pre-commit` runs two automatic checks: a secret scan on staged files and an l10n guard. The l10n guard adds the missing `defined( 'ABSPATH' ) || exit;` line to staged `languages/*.l10n.php` files (Loco Translate strips it on export) and re-stages them. This automatic change is expected: do not undo it, and mention it in the final summary.
+- `.githooks/pre-commit` runs a secret scan, an l10n guard, and PHPCS on staged first-party PHP, CSS and SCSS (errors only). The l10n guard adds the missing `defined( 'ABSPATH' ) || exit;` line to staged `languages/*.l10n.php` files (Loco Translate strips it on export) and re-stages them. This automatic change is expected: do not undo it, and mention it in the final summary. Keep the staged PHPCS path exclusions aligned with `phpcs.xml.dist`.
 - Install once per clone: `git config core.hooksPath .githooks`.
 - Manual fallback: `.githooks/check-staged-secrets.sh` (run it directly against the staged changes).
 

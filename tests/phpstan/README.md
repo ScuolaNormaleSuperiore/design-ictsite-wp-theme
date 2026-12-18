@@ -27,7 +27,7 @@ PHPStan legge al posto di quello versionato.
 | File | Che cosa dichiara |
 |---|---|
 | [`theme-runtime-stubs.php`](theme-runtime-stubs.php) | `DIS_THEME_PATH` e `DIS_THEME_URL`, che `functions.php` definisce chiamando funzioni di WordPress. `DIS_THEME_PATH` è la radice reale del tema: con un valore vuoto PHPStan non troverebbe i file inclusi con `require_once` |
-| [`polylang-stubs.php`](polylang-stubs.php) | Le funzioni `pll_*` che il tema chiama, con le firme di Polylang 3.9.3 (`src/api.php`) |
+| [`polylang-stubs.php`](polylang-stubs.php) | Le funzioni `pll_*` e `PLL()` che il tema chiama, con le firme di Polylang 3.9.3 (`src/api.php`), e le sole proprietà di `PLL_Language` e `PLL_Frontend` che il tema usa per cambiare lingua nelle sitemap XML |
 | [`third-party-stubs.php`](third-party-stubs.php) | ACF (`get_field()`, `update_field()`, `acf_add_local_field_group()`), la parte di CMB2 usata dal tema (`CMB2`, `CMB2_Boxes`, `CMB2_Options_Hookup`, `new_cmb2_box()`, `cmb2_get_option()`, `CMB2_VERSION`) e `tgmpa()` |
 
 

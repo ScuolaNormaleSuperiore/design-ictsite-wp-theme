@@ -44,6 +44,8 @@ jobs:
             | xargs -0 -r -n 1 php -l
       - name: Run PHPStan
         run: composer run lint:phpstan
+      - name: Check coding standards
+        run: composer run lint:php -- -n
 
   composer-audit:
     name: Composer audit

@@ -34,6 +34,9 @@ output during a test make the run fail.
   `when()` cannot be given an `expect()` later in the same test, so do not stub in `set_up()` a function
   that a test also expects.
 - A test that changes a superglobal (`$_GET`) saves it in `set_up()` and restores it in `tear_down()`.
+- `tests/unit/support/polylang-doubles.php` declares minimal `PLL_Language` and `PLL_Frontend` classes,
+  with only the properties the theme reads or writes. A test that needs them loads the file with
+  `require_once`.
 
 ## Adding a test
 
@@ -42,7 +45,10 @@ output during a test make the run fail.
 2. Name methods `test_<behavior>` and give each a one-line docblock describing the behavior.
 3. Test pure logic without mocks; use Brain Monkey only for the simple WordPress functions a helper
    calls. If the code needs `WP_Query`, `$wpdb`, ACF, Polylang, roles or capabilities, it is not a unit
-   test: check it by hand and leave it to the integration tests.
+   test: check it by hand and leave it to the integration tests. The exception is the theme's own
+   decisions around a plugin object (which language to pick, in which order to switch): a unit test
+   may cover them with the doubles in `tests/unit/support/`, but the real effect is still checked by
+   hand or by an integration test.
 4. Check that the new test fails when the behavior is broken (change the code or the data on purpose,
    run the test, restore).
 5. For a bug fix, write the test before the fix and show that it fails (`AGENTS/AI_BEHAVIOR.md`,

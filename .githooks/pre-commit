@@ -4,3 +4,4 @@ set -euo pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 "$repo_root/.githooks/check-staged-secrets.sh"
 "$repo_root/.githooks/check-staged-l10n.sh"
+bash "$repo_root/.githooks/check-staged-phpcs.sh"

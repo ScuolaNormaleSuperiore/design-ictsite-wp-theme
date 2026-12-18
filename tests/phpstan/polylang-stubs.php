@@ -4,7 +4,8 @@
  *
  * Polylang is a required plugin but is not loaded during static analysis.
  * Signatures follow src/api.php of Polylang 3.9.3. Declare only the functions
- * that first-party theme code calls. This file is read only by PHPStan
+ * that first-party theme code calls, and the members of the PLL_Language and
+ * PLL_Frontend classes that it reads or writes. This file is read only by PHPStan
  * (scanFiles in phpstan.neon.dist) and is never loaded by WordPress.
  *
  * @package Design_ICT_Site
@@ -120,5 +121,52 @@ if ( ! function_exists( 'pll_get_post_translations' ) ) {
 	 */
 	function pll_get_post_translations( $post_id ) {
 		return array();
+	}
+}
+
+if ( ! function_exists( 'PLL' ) ) {
+	/**
+	 * Polylang instance; its class depends on the context (PLL_Frontend on the front end).
+	 *
+	 * @return object
+	 */
+	function PLL() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName -- Polylang's own name.
+		return new stdClass();
+	}
+}
+
+if ( ! class_exists( 'PLL_Language' ) ) {
+	/**
+	 * A language, as returned by pll_languages_list( array( 'fields' => '' ) ).
+	 * Only the properties the theme reads.
+	 */
+	class PLL_Language {
+		/**
+		 * Language slug.
+		 *
+		 * @var string
+		 */
+		public $slug = '';
+
+		/**
+		 * WordPress locale.
+		 *
+		 * @var string
+		 */
+		public $locale = '';
+	}
+}
+
+if ( ! class_exists( 'PLL_Frontend' ) ) {
+	/**
+	 * The Polylang instance on the front end. Only the properties the theme uses.
+	 */
+	class PLL_Frontend {
+		/**
+		 * Current language.
+		 *
+		 * @var PLL_Language|null
+		 */
+		public $curlang;
 	}
 }

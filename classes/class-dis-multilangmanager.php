@@ -102,15 +102,39 @@ class DIS_MultiLangManager {
 	}
 
 	/**
-	 * Switch the current Polylang language.
+	 * Switch the current language for the rest of a front-end request.
+	 *
+	 * Used by the per-language XML sitemaps, whose URLs carry no language prefix.
+	 * Polylang has no public API to change the language once it is set: it chooses
+	 * the language on plugins_loaded, before the theme is loaded, so the
+	 * pll_get_current_language filter cannot be used here. The language object comes
+	 * from the public pll_languages_list() and is assigned to PLL()->curlang, the
+	 * property that Polylang's front-end filters (queries, links, pll_current_language())
+	 * read by reference. switch_to_locale(), called before the assignment, loads the
+	 * theme strings of that language, and the cached post type data is reset so it is
+	 * rebuilt with them.
 	 *
 	 * @param string $lang Language slug.
-	 * @return void
+	 * @return bool True when the language was switched.
 	 */
 	public static function switch_language( $lang ) {
-		if ( function_exists( 'pll_switch_language' ) ) {
-			pll_switch_language( $lang );
+		$polylang = PLL();
+		if ( ! $polylang instanceof PLL_Frontend ) {
+			return false;
 		}
+
+		foreach ( pll_languages_list( array( 'fields' => '' ) ) as $language ) {
+			if ( $language instanceof PLL_Language && $lang === $language->slug ) {
+				// Locale first: once curlang changes, Polylang's 'locale' filter already returns
+				// the new locale and switch_to_locale() would do nothing.
+				switch_to_locale( $language->locale );
+				$polylang->curlang = $language;
+				unset( $GLOBALS['dis_ct_data'] );
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
