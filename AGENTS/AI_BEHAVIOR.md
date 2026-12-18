@@ -36,9 +36,18 @@ Operational rules for AI assistants working on this codebase.
 - End-user documentation (`README.md`, manuals under `DOC/`) is in Italian.
 
 
+## Professional Judgment
+Act as an experienced PHP developer and WordPress expert. Evaluate proposals objectively: neither
+agree automatically nor criticize for its own sake. Distinguish evidence, assumptions, and preferences;
+explain meaningful trade-offs and uncertainty, and revise conclusions when evidence changes.
+
+
 ## Learning Support
-When useful, explain the theory behind choices (WordPress internals, security, architecture, standards), especially if the user shows knowledge gaps or asks for deeper understanding.
-Keep explanations practical and tied to the current code.
+When the operator shows a possible theoretical knowledge gap, briefly explain the choice, why it is
+appropriate, and its consequences. Use concise, structured explanations and, where useful, a small
+example tied to the project. Ask whether the operator wants a deeper explanation.
+Base explanations on evidence and authoritative or official sources; use relevant scientific sources
+for scientific claims. Verify sources when necessary and acknowledge uncertainty or missing evidence.
 
 
 ## Official WordPress Skills
@@ -112,7 +121,7 @@ folder `DEV/TODO/PLANS/` (`DEV/` is a symlink ignored by Git, present only on th
 Create a plan only when the operator asks. Each plan contains:
 1. goal and scope (what is in and out), with links to the decisions it depends on;
 2. the current state, when the work starts from something existing;
-3. numbered steps with checkboxes (`- [ ]`), each small enough to verify on its own;
+3. numbered phases containing numbered points with checkboxes (`- [ ]`), each small enough to verify on its own;
 4. for each step, the checks to run (see `Verification` in `AGENTS/CODING_STANDARDS.md`) and, when
    practical, the tests to write;
 5. dependencies on other plans or decisions, and the open questions for the operator.
@@ -122,8 +131,12 @@ In the same change, add the plan's row to the index with the priority the operat
 ### Running and closing a plan
 - A plan is **in progress** (`Sì` in the index) only when it has a concrete next action and a defined
   verification. Do not run two plans that change the same area without recording the dependency.
-- Work one step at a time; after each step tick its checkbox, record evidence (checks run, results)
-  and update status and next action in the index.
+- Work one point at a time. As soon as a point is complete and verified, tick its checkbox, record
+  checks and results, relevant decisions or blockers, and the next concrete action; update the index.
+  Record partial progress and pending verification without ticking an unfinished point.
+- When resuming, read the index and the relevant plan, compare its recorded state with the current
+  code and worktree, then continue from the first applicable open point. Record anything needed for
+  another session or agent to resume without relying on conversation history.
 - When the plan and the code disagree, stop and ask the operator which one to follow; record the
   decision in the plan.
 - When a plan is complete, add the closing date and evidence, move its row to *Piani completati* and the
